@@ -21,3 +21,5 @@ a{color:var(--st-accent-a);text-underline-offset:3px}
 .legal{display:flex;gap:1.2rem;margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--st-line);font-size:.85rem}
 .legal a{color:var(--st-ink-dim);text-decoration:none}
 .legal a:hover,.legal a[aria-current]{color:var(--st-ink)}
+.box{border-left:3px solid var(--st-accent-a);padding:.6rem 0 .6rem 1rem}
+.box strong{font-weight:500}
