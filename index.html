@@ -134,8 +134,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--st-accent-a);outlin
   #w-nova .m-row,#w-aether .m-row{padding-right:0;padding-left:min(34vw,420px)}
 }
 #w-nova .m-figure,#w-aether .m-figure{right:auto;left:clamp(0rem,3vw,4rem);object-position:bottom left}
-/* Fassung 4: Aether gespiegelt, damit er zur Bildschirmmitte blickt */
-.spiegel-aether #figAether{transform:scaleX(-1)}
+/* Aether gespiegelt, damit er zur Bildschirmmitte blickt */
+#figAether{transform:scaleX(-1)}
 /* Aether ist enger angeschnitten als Nova und Dorian und wirkt bei gleicher Hoehe groesser, darum etwas kleiner */
 .world #figAether{height:88%}
 @media (max-width:820px){.world .m-figure{opacity:.28;right:0;max-width:100%;height:78%}}
@@ -187,15 +187,6 @@ body.app-open{overflow:hidden}
 #scene{flex:1;min-width:0;touch-action:manipulation}
 #scene svg{width:100%;height:100%;display:block}
 
-/* Ast-Springer */
-.rail{position:absolute;left:50%;bottom:.9rem;transform:translateX(-50%);display:flex;flex-direction:row;gap:.55rem;z-index:20}
-.rail button{width:44px;height:44px;border-radius:12px;border:1px solid var(--st-line);background:var(--st-bg-lift);
-  display:grid;place-items:center;transition:border-color var(--st-fast) var(--st-ease),transform var(--st-fast) var(--st-ease)}
-.rail button:hover{transform:translateY(-2px)}
-.rail button.on{border-color:var(--acc)}
-.rail svg{width:26px;height:26px}
-.rail .home{font-size:1rem;color:var(--st-ink-dim)}
-@media (max-width:820px){.rail{bottom:auto;top:.5rem;gap:.4rem}.rail button{width:38px;height:38px}}
 @media (max-width:560px){.progresspill{display:none}}
 
 /* Mentor-Panel */
@@ -229,6 +220,9 @@ body.app-open{overflow:hidden}
 #tip .t-line{color:var(--st-ink-dim);margin-top:.35rem}
 #tip .t-req{color:var(--st-ink-dim);margin-top:.35rem}
 #tip .t-req b{color:var(--st-ink);font-weight:600}
+/* Alle Chips im Tooltip tragen die Hauptfarbe der Figur, zu der der Kurs gehoert,
+   unabhaengig vom gerade geoeffneten Ast. --tip-acc setzt das Skript je Hover. */
+#tip .chip{border-color:var(--tip-acc,var(--acc));color:var(--tip-acc,var(--acc))}
 
 .chip{font-size:var(--st-size-tiny);letter-spacing:.08em;border:1px solid var(--st-line);border-radius:999px;
   padding:.1rem .55rem;color:var(--st-ink-dim);white-space:nowrap}
@@ -292,7 +286,6 @@ body.app-open{overflow:hidden}
 .fan text{fill:var(--st-ink);font-size:10.5px;font-family:var(--st-font);
   paint-order:stroke;stroke:var(--st-bg);stroke-width:4px;stroke-linejoin:round}
 .hidden{display:none}
-.center-ring{fill:none;stroke-width:2}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
@@ -387,7 +380,6 @@ body.app-open{overflow:hidden}
   </div>
   <div class="stage">
     <div id="scene"></div>
-    <div class="rail" id="rail" role="tablist" aria-label="Äste"></div>
     <aside id="mentor" aria-live="polite">
       <svg class="sigil" id="mentorSigil" viewBox="-120 -120 240 240" aria-hidden="true"></svg>
       <img class="m-figure" id="fig-dorian" alt="" src="img/dorian-panel.webp">
@@ -546,8 +538,6 @@ const BRANCHES = [
    Neugliederung (skilltree-struktur.md), Voraussetzungen der Stufe II (E40), Lage und Linien aus der Handfassung
    A3 · L6 (E42, E44), gedreht in die Reihenfolge von Ü1. Symbole aus Lucide (ISC-Lizenz), eingebettet. */
 const HAUPTRICHTUNG={"wv":-30,"sg":30,"lc":90,"ko":150,"sc":-150,"kr":-90};
-const ANORDNUNG="a3", GRENZE=350, DREHEN=true;
-const STIL={"guertel":true,"mittefest":true,"punktbahnen":true,"sigilbahn":true,"spiegelaether":true,"strichmitte":true,"ohneleiste":true,"erstfarbe":true,"kompakt":true,"erde":true,"breitbild":true};
 const NODES=[{"id":"sg1","br":"sg","lv":"core","req":[],"empf":[],"icon":"eye","t":{"de":"Wahrnehmung & Selbstbeobachtung","en":"Perception & Self-Observation"},"k":{"de":["Gedanken","Gefühle","Bedürfnisse","Verhaltensmuster","Reaktionen"],"en":["Thoughts","Feelings","Needs","Behaviour patterns","Reactions"]},"m":{"de":"Du siehst nicht die Welt. Du siehst deine Version. Hübsch, oder?","en":"You do not see the world. You see your version of it. Charming, is it not?"},"x":45.9,"y":-119.49,"r":128.0,"a":21.01,"ring":0},{"id":"sg2","br":"sg","lv":"core","req":["sg1"],"empf":[],"icon":"fingerprint","t":{"de":"Werte & Selbstbild","en":"Values & Self-Image"},"k":{"de":["Was ist mir wichtig?","Wer bin ich?","Wofür stehe ich?"],"en":["What matters to me?","Who am I?","What do I stand for?"]},"m":{"de":"Wer bin ich? Eine Frage, die man nie ganz beantwortet. Zum Glück.","en":"Who am I? A question nobody ever fully answers. Fortunately."},"x":41.23,"y":-183.42,"r":188.0,"a":12.67,"ring":1},{"id":"sg3","br":"sg","lv":"core","req":["sg1"],"empf":[],"icon":"waves","t":{"de":"Emotionale Selbstregulation","en":"Emotional Self-Regulation"},"k":{"de":["Gefühle erkennen","Gefühle als Information einordnen","Umgang mit Gefühlen"],"en":["Recognising feelings","Reading feelings as information","Dealing with feelings"]},"m":{"de":"Gefühle sind Daten. Lies sie, bevor du sendest.","en":"Feelings are data. Read them before you transmit."},"x":76.15,"y":-171.89,"r":188.0,"a":23.89,"ring":1},{"id":"sg4","br":"sg","lv":"core","req":[],"empf":[],"icon":"focus","t":{"de":"Aufmerksamkeit & Selbststeuerung","en":"Attention & Self-Control"},"k":{"de":["Fokus","Ablenkung","Impulskontrolle","Gewohnheiten","Regeneration"],"en":["Focus","Distraction","Impulse control","Habits","Recovery"]},"m":{"de":"Erst baust du deine Gewohnheiten. Danach bauen sie dich.","en":"First you build your habits. Then they build you."},"x":95.43,"y":-85.3,"r":128.0,"a":48.21,"ring":0},{"id":"sg5","br":"sg","lv":"core","req":["sg2"],"empf":[],"icon":"split","t":{"de":"Entscheidungen & Verantwortung","en":"Decisions & Responsibility"},"k":{"de":["Abwägen","Entscheiden","Konsequenzen verstehen","Verantwortung übernehmen"],"en":["Weighing options","Deciding","Understanding consequences","Taking responsibility"]},"m":{"de":"Auch keine Entscheidung ist eine. Nur meistens die schlechtere.","en":"Not deciding is also a decision. Usually the worse one."},"x":26.87,"y":-246.54,"r":248.0,"a":6.22,"ring":2},{"id":"sg6","br":"sg","lv":"core","req":["sg4"],"empf":["sg2"],"icon":"target","t":{"de":"Ziele & Umsetzung","en":"Goals & Follow-Through"},"k":{"de":["Prioritäten","Zielsetzung","Initiative","Try & Error","Umsetzung"],"en":["Priorities","Setting goals","Initiative","Trial & error","Putting plans into action"]},"m":{"de":"Schicksal klingt groß. Meist ist es die Summe kleiner Taten.","en":"Fate sounds grand. Mostly it is the sum of small deeds."},"x":147.86,"y":-116.1,"r":188.0,"a":51.86,"ring":1},{"id":"sg7","br":"sg","lv":"core","req":["sg6"],"empf":[],"icon":"sprout","t":{"de":"Reflexion & persönliche Entwicklung","en":"Reflection & Personal Growth"},"k":{"de":["Aus Erfahrungen lernen","Eigene Muster verändern","Fortschritt erkennen"],"en":["Learning from experience","Changing your own patterns","Noticing progress"]},"m":{"de":"Das längste Gespräch deines Lebens führst du mit dir selbst.","en":"The longest conversation of your life is the one with yourself."},"x":200.08,"y":-146.54,"r":248.0,"a":53.78,"ring":2},{"id":"sgA","br":"sg","lv":"spec","req":["sg5"],"empf":[],"icon":"scale","t":{"de":"Charakter & Ethik","en":"Character & Ethics"},"k":{"de":["Charakterentwicklung","moralisches Urteilsvermögen","Integrität","Zivilcourage","Verantwortungsbewusstsein","persönliche Prinzipien"],"en":["Character development","Moral judgement","Integrity","Civil courage","Sense of responsibility","Personal principles"]},"m":{"de":"Charakter ist, was übrig bleibt, wenn niemand zusieht.","en":"Character is what remains when nobody is watching."},"x":62.95,"y":-397.04,"r":402.0,"a":9.01,"ring":3},{"id":"sgB","br":"sg","lv":"spec","req":["sg3"],"empf":[],"icon":"heart-handshake","t":{"de":"Emotionale Intelligenz","en":"Emotional Intelligence"},"k":{"de":["Bedürfnisse kommunizieren","Trigger verstehen","Empathie","Beziehungskompetenz","Nähe & Intimität","schwierige Gefühle begleiten"],"en":["Communicating needs","Understanding triggers","Empathy","Relationship skills","Closeness & intimacy","Holding difficult feelings"]},"m":{"de":"Mitgefühl ist eine Fähigkeit, kein Charakterzug. Man kann es üben. Erstaunlich, nicht?","en":"Empathy is a skill, not a trait. It can be practised. Astonishing, is it not?"},"x":192.28,"y":-353.04,"r":402.0,"a":28.57,"ring":3},{"id":"sgC","br":"sg","lv":"spec","req":["sg3"],"empf":["sg4"],"icon":"brain","t":{"de":"Mentale Selbstfürsorge","en":"Mental Self-Care"},"k":{"de":["psychologische Grundkenntnisse","Umgang mit Veränderung","Ambiguitätstoleranz","mentale Werkzeuge","Regeneration","Routinen","Umgang mit digitaler Reizüberflutung"],"en":["Basic psychology","Dealing with change","Tolerating ambiguity","Mental tools","Recovery","Routines","Coping with digital overload"]},"m":{"de":"Die Gebrauchsanweisung für Menschen. Erstes Kapitel: du.","en":"The user manual for humans. First chapter: you."},"x":258.55,"y":-307.82,"r":402.0,"a":40.03,"ring":3},{"id":"sgD","br":"sg","lv":"spec","req":["sgB"],"empf":["sg2"],"icon":"heart","t":{"de":"Beziehungen & Lebensmodelle","en":"Relationships & Ways of Living"},"k":{"de":["Beziehungstypen","Grenzen","Konfliktdynamiken","Bindung","Familienmodelle","bewusste Lebensgestaltung"],"en":["Types of relationships","Boundaries","Conflict dynamics","Attachment","Family models","Shaping your life deliberately"]},"m":{"de":"Kaum ein Thema ist so menschlich. Und so schlecht erklärt.","en":"Few topics are this human. And this poorly explained."},"x":223.28,"y":-406.74,"r":464.0,"a":28.76,"ring":4},{"id":"sgE","br":"sg","lv":"spec","req":["sg2"],"empf":["sgB"],"icon":"users-round","t":{"de":"Gesellschaftliches Selbst","en":"Social Self"},"k":{"de":["Menschenkenntnis","Kulturvielfalt","soziale Rollen hinterfragen","Gemeinsinn","Kooperation"],"en":["Reading people","Cultural diversity","Questioning social roles","Public spirit","Cooperation"]},"m":{"de":"Du bist ein Ich unter acht Milliarden. Und jedes davon hält sich für die Mitte.","en":"You are one self among eight billion. And each of them thinks it is the centre."},"x":143.02,"y":-375.7,"r":402.0,"a":20.84,"ring":3},{"id":"lc1","br":"lc","lv":"core","req":[],"empf":[],"icon":"calendar-check","t":{"de":"Selbstorganisation","en":"Self-Organisation"},"k":{"de":["Zeit","Termine","Aufgaben","Prioritäten","persönliche Systeme"],"en":["Time","Appointments","Tasks","Priorities","Personal systems"]},"m":{"de":"Ordnung ist keine Tugend. Sie ist ein Werkzeug.","en":"Order is not a virtue. It is a tool."},"x":128.0,"y":-0.0,"r":128.0,"a":90.0,"ring":0},{"id":"lc2","br":"lc","lv":"core","req":[],"empf":[],"icon":"heart-pulse","t":{"de":"Körper & Alltag","en":"Body & Everyday Life"},"k":{"de":["Gesundheits-Basics","Ernährung","Schlaf","Hygiene","Bewegung"],"en":["Health basics","Nutrition","Sleep","Hygiene","Exercise"]},"m":{"de":"Wer den Körper vernachlässigt, zahlt später mit Zinsen.","en":"Neglect your body and you will pay later, with interest."},"x":121.59,"y":-40.0,"r":128.0,"a":71.79,"ring":0},{"id":"lc3","br":"lc","lv":"core","req":["lc2","lc1"],"empf":[],"icon":"house","t":{"de":"Haushalt & Wohnen","en":"Home & Household"},"k":{"de":["Haushalt führen","Reinigung","Kochen","kleine Reparaturen","DIY","Wohnung organisieren"],"en":["Running a household","Cleaning","Cooking","Small repairs","DIY","Organising your home"]},"m":{"de":"Zwei Hände, die können, ersetzen zehn Dienstleister.","en":"Two capable hands replace ten service providers."},"x":182.53,"y":-45.0,"r":188.0,"a":76.15,"ring":1},{"id":"lc4","br":"lc","lv":"core","req":["lc1"],"empf":[],"icon":"wallet","t":{"de":"Finanzielle Grundlagen","en":"Financial Basics"},"k":{"de":["Konto","Budget","Einnahmen & Ausgaben","Sparen","Kredite","Zinsen","Investieren verstehen"],"en":["Bank account","Budget","Income & expenses","Saving","Loans","Interest","Understanding investment"]},"m":{"de":"Geld gehorcht dem, der es versteht.","en":"Money obeys those who understand it."},"x":187.96,"y":-4.0,"r":188.0,"a":88.78,"ring":1},{"id":"lc5","br":"lc","lv":"core","req":[],"empf":[],"icon":"section","t":{"de":"Recht & Verträge","en":"Law & Contracts"},"k":{"de":["Verträge lesen","Rechte & Pflichten","Vertragsabschluss","Kündigung","Verhandlung"],"en":["Reading contracts","Rights & obligations","Entering a contract","Cancellation","Negotiation"]},"m":{"de":"Lies, was du unterschreibst. Jedes Mal.","en":"Read what you sign. Every single time."},"x":121.59,"y":40.0,"r":128.0,"a":108.21,"ring":0},{"id":"lc6","br":"lc","lv":"core","req":["lc5"],"empf":["lc4"],"icon":"stamp","t":{"de":"Bürokratie & Absicherung","en":"Paperwork & Insurance"},"k":{"de":["Behörden","Steuern","Versicherungen","Vorsorge","Dokumente","Fristen"],"en":["Public authorities","Taxes","Insurance","Provision for the future","Documents","Deadlines"]},"m":{"de":"Das Amt ist ein Spiel mit Regeln. Lern sie.","en":"Bureaucracy is a game with rules. Learn them."},"x":185.26,"y":32.0,"r":188.0,"a":99.8,"ring":1},{"id":"lc7","br":"lc","lv":"core","req":["lc5"],"empf":["lc4"],"icon":"briefcase","t":{"de":"Arbeitswelt","en":"World of Work"},"k":{"de":["Arbeitsvertrag","Gehalt","Arbeitnehmerrechte","Karrieregrundlagen","berufliche Orientierung"],"en":["Employment contract","Salary","Employee rights","Career basics","Career orientation"]},"m":{"de":"Deine Arbeitskraft hat einen Preis. Kenne ihn, bevor du sie verkaufst.","en":"Your labour has a price. Know it before you sell it."},"x":174.48,"y":70.0,"r":188.0,"a":111.86,"ring":1},{"id":"lc8","br":"lc","lv":"core","req":["lc6","lc7"],"empf":[],"icon":"milestone","t":{"de":"Lebensplanung","en":"Life Planning"},"k":{"de":["selbstständige Lebensführung","langfristige Planung","Risiken","persönliche Zukunftsplanung"],"en":["Running your own life","Long-term planning","Risks","Planning your personal future"]},"m":{"de":"Ein Leben plant man. Oder man bekommt irgendeins.","en":"You plan a life. Or you end up with just any."},"x":243.31,"y":48.0,"r":248.0,"a":101.16,"ring":2},{"id":"lcA","br":"lc","lv":"spec","req":["lc3"],"empf":[],"icon":"house-plug","t":{"de":"Smart Living","en":"Smart Living"},"k":{"de":["Smart Home","nachhaltiger Haushalt","Energieverbrauch","Ressourcenmanagement","Wohnen effizient organisieren"],"en":["Smart home","Sustainable household","Energy use","Resource management","Organising your home efficiently"]},"m":{"de":"Jede Kilowattstunde, die du nicht brauchst, musst du nicht bezahlen.","en":"Every kilowatt hour you do not need is one you do not pay for."},"x":372.97,"y":-150.0,"r":402.0,"a":68.09,"ring":3},{"id":"lcB","br":"lc","lv":"spec","req":["lc6"],"empf":[],"icon":"trending-up","t":{"de":"Money & Wealth","en":"Money & Wealth"},"k":{"de":["Vermögensaufbau","Kapitalmarkt","Altersvorsorge","Immobilienfinanzierung","Steueroptimierung im legalen Rahmen"],"en":["Building wealth","Capital markets","Retirement provision","Property financing","Legal tax optimisation"]},"m":{"de":"Vermögen wächst langsam. Verluste kommen schnell. Handle entsprechend.","en":"Wealth grows slowly. Losses come fast. Act accordingly."},"x":401.88,"y":-10.0,"r":402.0,"a":88.57,"ring":3},{"id":"lcC","br":"lc","lv":"spec","req":["lc4"],"empf":["lc5"],"icon":"key-round","t":{"de":"Housing & Immobilien","en":"Housing & Property"},"k":{"de":["Wohnungssuche","Mietrecht","Immobilienkunde","Finanzierung","Kauf vs. Miete"],"en":["Finding a flat","Tenancy law","Property basics","Financing","Buying vs. renting"]},"m":{"de":"Ein Mietvertrag bindet dich über Jahre. Lies ihn auch so.","en":"A tenancy binds you for years. Read it that way."},"x":386.66,"y":-110.0,"r":402.0,"a":74.12,"ring":3},{"id":"lcD","br":"lc","lv":"spec","req":["lc7"],"empf":["lc6"],"icon":"rocket","t":{"de":"Career & Entrepreneurship","en":"Career & Entrepreneurship"},"k":{"de":["Bewerbungen","Gehaltsverhandlung","Karriereentwicklung","Unternehmertum","Selbstständigkeit","Geschäftsmodelle"],"en":["Applications","Salary negotiation","Career development","Entrepreneurship","Self-employment","Business models"]},"m":{"de":"Bau etwas, das auch ohne dich weiterläuft.","en":"Build something that keeps running without you."},"x":372.97,"y":150.0,"r":402.0,"a":111.91,"ring":3},{"id":"lcE","br":"lc","lv":"spec","req":["lc6"],"empf":[],"icon":"plane","t":{"de":"Mobility & Travel","en":"Mobility & Travel"},"k":{"de":["Reiseplanung","internationale Mobilität","Dokumente","Transport","Ausland"],"en":["Travel planning","International mobility","Documents","Transport","Living abroad"]},"m":{"de":"Wer seine Papiere nicht kennt, reist auf Bewährung.","en":"Travel without knowing your papers and you travel on probation."},"x":397.5,"y":-60.0,"r":402.0,"a":81.42,"ring":3},{"id":"lcF","br":"lc","lv":"spec","req":["lc8"],"empf":[],"icon":"hourglass","t":{"de":"Family & Legacy","en":"Family & Legacy"},"k":{"de":["Familienplanung","rechtliche Vorsorge","Nachlass","Bestattungsplanung"],"en":["Family planning","Legal provisions","Estate","Funeral planning"]},"m":{"de":"Auch das Ende verdient einen Plan.","en":"Even the end deserves a plan."},"x":397.5,"y":60.0,"r":402.0,"a":98.58,"ring":3},{"id":"ko1","br":"ko","lv":"core","req":[],"empf":[],"icon":"message-square-dashed","t":{"de":"Innere Kommunikation","en":"Inner Communication"},"k":{"de":["Gedanken formulieren","Bedürfnisse erkennen","innere Klarheit"],"en":["Putting thoughts into words","Recognising needs","Inner clarity"]},"m":{"de":"Was du dir selbst nicht klar sagen kannst, sagst du auch keinem anderen klar.","en":"What you cannot say clearly to yourself, you will not say clearly to anyone."},"x":95.44,"y":85.3,"r":128.0,"a":131.79,"ring":0},{"id":"ko2","br":"ko","lv":"core","req":[],"empf":[],"icon":"ear","t":{"de":"Zuhören & Verstehen","en":"Listening & Understanding"},"k":{"de":["aktives Zuhören","Nachfragen","Perspektivübernahme","Missverständnisse erkennen"],"en":["Active listening","Asking questions","Taking perspectives","Spotting misunderstandings"]},"m":{"de":"Wer zuhört, führt das Gespräch.","en":"The one who listens leads the conversation."},"x":26.15,"y":125.3,"r":128.0,"a":168.21,"ring":0},{"id":"ko3","br":"ko","lv":"core","req":["ko1"],"empf":[],"icon":"message-square-text","t":{"de":"Klarer Ausdruck","en":"Clear Expression"},"k":{"de":["Sprache","Ausdruck","Wortwahl","Struktur","Verständlichkeit"],"en":["Language","Expression","Choice of words","Structure","Clarity"]},"m":{"de":"Ein Satz, ein Gedanke. Mehr braucht Klarheit nicht.","en":"One sentence, one thought. Clarity needs nothing more."},"x":130.24,"y":135.58,"r":188.0,"a":136.15,"ring":1},{"id":"ko4","br":"ko","lv":"core","req":[],"empf":[],"icon":"hand","t":{"de":"Nonverbale Kommunikation","en":"Nonverbal Communication"},"k":{"de":["Körpersprache","Mimik","Gestik","Stimme","Tonfall"],"en":["Body language","Facial expression","Gesture","Voice","Tone"]},"m":{"de":"Dein Auftreten spricht, bevor du es tust.","en":"Your presence speaks before you do."},"x":64.0,"y":110.85,"r":128.0,"a":150.0,"ring":0},{"id":"ko5","br":"ko","lv":"core","req":["ko2"],"empf":["ko3"],"icon":"arrow-left-right","t":{"de":"Feedback & Grenzen","en":"Feedback & Boundaries"},"k":{"de":["Feedback geben","Feedback annehmen","Nein sagen","Grenzen respektieren"],"en":["Giving feedback","Receiving feedback","Saying no","Respecting boundaries"]},"m":{"de":"Ein klares Nein ist höflicher als ein halbes Ja.","en":"A clear no is more courteous than half a yes."},"x":52.29,"y":180.58,"r":188.0,"a":163.85,"ring":1},{"id":"ko6","br":"ko","lv":"core","req":["ko5","ko4"],"empf":[],"icon":"swords","t":{"de":"Konfliktkommunikation","en":"Conflict Communication"},"k":{"de":["schwierige Gespräche","Bedürfnisse vertreten","Deeskalation","Konflikte konstruktiv bearbeiten"],"en":["Difficult conversations","Standing up for needs","De-escalation","Working through conflict constructively"]},"m":{"de":"Ein Konflikt ist eine offene Rechnung. Begleich sie früh.","en":"A conflict is an open bill. Settle it early."},"x":106.27,"y":224.07,"r":248.0,"a":154.63,"ring":2},{"id":"koA","br":"ko","lv":"spec","req":["ko2"],"empf":["ko3","ko4"],"icon":"coffee","t":{"de":"Interpersonelle Kommunikation","en":"Interpersonal Communication"},"k":{"de":["Small Talk","soziale Situationen","Flirt","Beziehungskommunikation","Schlagfertigkeit","Humor"],"en":["Small talk","Social situations","Flirting","Communication in relationships","Quick wit","Humour"]},"m":{"de":"Liebe ist Kommunikation im Ernstfall.","en":"Love is communication when it truly counts."},"x":51.23,"y":398.73,"r":402.0,"a":172.68,"ring":3},{"id":"koB","br":"ko","lv":"spec","req":["ko3"],"empf":["ko4"],"icon":"mic","t":{"de":"Rhetorik & Public Speaking","en":"Rhetoric & Public Speaking"},"k":{"de":["freies Reden","Rhetorik","Präsentation","Storytelling","Stimme","Bühnenpräsenz"],"en":["Speaking freely","Rhetoric","Presenting","Storytelling","Voice","Stage presence"]},"m":{"de":"Die ersten zwei Sekunden entscheiden. Nutz sie.","en":"The first two seconds decide. Use them."},"x":306.24,"y":260.42,"r":402.0,"a":130.38,"ring":3},{"id":"koC","br":"ko","lv":"spec","req":["ko6"],"empf":[],"icon":"handshake","t":{"de":"Persuasion & Negotiation","en":"Persuasion & Negotiation"},"k":{"de":["Argumentation","Überzeugungsarbeit","Verhandlung","Framing","Narrative","Sales"],"en":["Argumentation","Persuasion","Negotiation","Framing","Narratives","Sales"]},"m":{"de":"Verhandelt wird immer. Meistens ohne dich zu fragen.","en":"Negotiation happens constantly. Usually without asking you."},"x":226.42,"y":332.17,"r":402.0,"a":145.72,"ring":3},{"id":"koD","br":"ko","lv":"spec","req":["ko6"],"empf":[],"icon":"messages-square","t":{"de":"Moderation & Mediation","en":"Moderation & Mediation"},"k":{"de":["Moderation","Konfliktmanagement","Diplomatie","Mediation","Gruppenprozesse"],"en":["Facilitation","Conflict management","Diplomacy","Mediation","Group processes"]},"m":{"de":"Wer die Fragen stellt, hält das Steuer.","en":"The one asking the questions holds the wheel."},"x":165.36,"y":366.41,"r":402.0,"a":155.71,"ring":3},{"id":"koE","br":"ko","lv":"spec","req":["koB"],"empf":["ko6"],"icon":"megaphone","t":{"de":"Medien & Öffentlichkeit","en":"Media & Public Life"},"k":{"de":["Interviews","öffentliche Statements","Media Training","Kampagnenkommunikation"],"en":["Interviews","Public statements","Media training","Campaign communication"]},"m":{"de":"Vor der Kamera wiegt jedes Wort doppelt.","en":"In front of a camera, every word weighs double."},"x":345.95,"y":309.21,"r":464.0,"a":131.79,"ring":4},{"id":"koF","br":"ko","lv":"spec","req":["ko5"],"empf":[],"icon":"smartphone","t":{"de":"Digitale Kommunikation","en":"Digital Communication"},"k":{"de":["Chat-Kommunikation","Gaming-Kommunikation","Memes","Social Media","digitale Identität","Cybermobbing & Hate Speech","Community Building"],"en":["Chat communication","Gaming communication","Memes","Social media","Digital identity","Cyberbullying & hate speech","Community building"]},"m":{"de":"Das Netz vergisst nichts. Schreib entsprechend.","en":"The internet forgets nothing. Write accordingly."},"x":108.08,"y":387.2,"r":402.0,"a":164.4,"ring":3},{"id":"kr1","br":"kr","lv":"core","req":[],"empf":[],"icon":"scan-search","t":{"de":"Beobachtung & Neugier","en":"Observation & Curiosity"},"k":{"de":["Details erkennen","Fragen stellen","Muster entdecken","ästhetische Wahrnehmung"],"en":["Noticing details","Asking questions","Discovering patterns","Aesthetic perception"]},"m":{"de":"Guck hin. Nein, richtig hin. Da ist mehr, als du denkst.","en":"Look. No, really look. There is more there than you think."},"x":-121.59,"y":40.0,"r":128.0,"a":-108.21,"ring":0},{"id":"kr2","br":"kr","lv":"core","req":["kr1"],"empf":[],"icon":"rotate-3d","t":{"de":"Perspektivwechsel","en":"Changing Perspective"},"k":{"de":["Dinge anders betrachten","Annahmen hinterfragen","alternative Sichtweisen"],"en":["Seeing things differently","Questioning assumptions","Alternative viewpoints"]},"m":{"de":"Stell es auf den Kopf. Manchmal steht es dann endlich richtig.","en":"Turn it upside down. Sometimes that is when it finally stands right."},"x":-181.23,"y":50.01,"r":188.0,"a":-105.43,"ring":1},{"id":"kr3","br":"kr","lv":"core","req":[],"empf":[],"icon":"sparkles","t":{"de":"Divergentes Denken","en":"Divergent Thinking"},"k":{"de":["viele Möglichkeiten erzeugen","Assoziationen","Ideenfindung","Vorstellungskraft"],"en":["Generating many options","Associations","Finding ideas","Imagination"]},"m":{"de":"Hundert Ideen, neunundneunzig davon Müll. Egal. Du brauchst nur die eine.","en":"A hundred ideas, ninety-nine of them trash. Doesn't matter. You only need the one."},"x":-128.0,"y":-0.0,"r":128.0,"a":-90.0,"ring":0},{"id":"kr4","br":"kr","lv":"core","req":["kr3"],"empf":[],"icon":"list-filter","t":{"de":"Konvergentes Denken","en":"Convergent Thinking"},"k":{"de":["Ideen bewerten","auswählen","priorisieren","verbessern"],"en":["Evaluating ideas","Selecting","Prioritising","Improving"]},"m":{"de":"Jetzt wird aussortiert. Tut weh, macht die Idee aber stark.","en":"Now we cut. It hurts, but it makes the idea strong."},"x":-185.91,"y":-28.0,"r":188.0,"a":-81.44,"ring":1},{"id":"kr5","br":"kr","lv":"core","req":[],"empf":[],"icon":"flask-conical","t":{"de":"Experimentieren","en":"Experimenting"},"k":{"de":["Try & Error","Prototyping","Improvisation","spielerisches Erforschen"],"en":["Trial & error","Prototyping","Improvisation","Playful exploration"]},"m":{"de":"Kaputtmachen ist auch Forschung. Nur mit Notizen.","en":"Breaking things is research too. Just take notes."},"x":-121.59,"y":-39.99,"r":128.0,"a":-71.79,"ring":0},{"id":"kr6","br":"kr","lv":"core","req":["kr4","kr5"],"empf":[],"icon":"hammer","t":{"de":"Umsetzung","en":"Making It Happen"},"k":{"de":["Ideen in konkrete Ergebnisse überführen","Projekte abschließen","Feedback integrieren","iterieren"],"en":["Turning ideas into results","Finishing projects","Taking in feedback","Iterating"]},"m":{"de":"Eine Idee im Kopf ist nichts wert. Mach sie fertig.","en":"An idea in your head is worth nothing. Finish it."},"x":-241.6,"y":-56.0,"r":248.0,"a":-76.95,"ring":2},{"id":"krA","br":"kr","lv":"spec","req":["kr3"],"empf":["kr1"],"icon":"feather","t":{"de":"Verbal Arts","en":"Verbal Arts"},"k":{"de":["Schreiben","Poetry","Storytelling","Creative Writing"],"en":["Writing","Poetry","Storytelling","Creative writing"]},"m":{"de":"Worte sind Sprengstoff. Lern zu dosieren.","en":"Words are explosives. Learn the dosage."},"x":-401.88,"y":10.0,"r":402.0,"a":-91.43,"ring":3},{"id":"krB","br":"kr","lv":"spec","req":["kr1"],"empf":[],"icon":"palette","t":{"de":"Visual Arts","en":"Visual Arts"},"k":{"de":["Zeichnen","Illustration","Fotografie","digitale Kunst"],"en":["Drawing","Illustration","Photography","Digital art"]},"m":{"de":"Nimm den Stift. Der Rest ist Ausrede.","en":"Pick up the pen. Everything else is an excuse."},"x":-372.96,"y":150.0,"r":402.0,"a":-111.91,"ring":3},{"id":"krC","br":"kr","lv":"spec","req":["krB"],"empf":["kr2","kr6"],"icon":"pen-tool","t":{"de":"Design & Gestaltung","en":"Design"},"k":{"de":["Grafikdesign","UX/UI","Produktgestaltung","Raumgestaltung","Fashion"],"en":["Graphic design","UX/UI","Product design","Interior design","Fashion"]},"m":{"de":"Gutes Design merkst du nicht. Schlechtes merkt jeder.","en":"You don't notice good design. Everyone notices bad design."},"x":-439.08,"y":150.0,"r":464.0,"a":-108.86,"ring":4},{"id":"krD","br":"kr","lv":"spec","req":["kr2"],"empf":["kr5"],"icon":"drama","t":{"de":"Performing Arts","en":"Performing Arts"},"k":{"de":["Schauspiel","Tanz","Performance","Bühnenkunst"],"en":["Acting","Dance","Performance","Stagecraft"]},"m":{"de":"Die Bühne verzeiht alles außer Langeweile.","en":"The stage forgives everything except boredom."},"x":-390.61,"y":95.0,"r":402.0,"a":-103.67,"ring":3},{"id":"krE","br":"kr","lv":"spec","req":["kr5"],"empf":["kr3"],"icon":"music","t":{"de":"Music","en":"Music"},"k":{"de":["Instrumente","Songwriting","Komposition","Produktion"],"en":["Instruments","Songwriting","Composition","Production"]},"m":{"de":"Musik ist Mathematik, die sich traut zu fühlen.","en":"Music is mathematics that dares to feel."},"x":-388.05,"y":-105.0,"r":402.0,"a":-74.86,"ring":3},{"id":"krF","br":"kr","lv":"spec","req":["kr5"],"empf":["kr1"],"icon":"chef-hat","t":{"de":"Culinary Creativity","en":"Culinary Creativity"},"k":{"de":["Kochen","Food Design","Rezeptentwicklung"],"en":["Cooking","Food design","Recipe development"]},"m":{"de":"Ein Teller ist eine Leinwand, die satt macht.","en":"A plate is a canvas that feeds you."},"x":-368.79,"y":-160.01,"r":402.0,"a":-66.55,"ring":3},{"id":"krG","br":"kr","lv":"spec","req":["kr2","kr6"],"empf":[],"icon":"lightbulb","t":{"de":"Creative Problem Solving","en":"Creative Problem Solving"},"k":{"de":["Design Thinking","Konzeptentwicklung","wissenschaftliches Denken","Abstraktion","kreative Synthese","strategische Kreativität"],"en":["Design thinking","Concept development","Scientific thinking","Abstraction","Creative synthesis","Strategic creativity"]},"m":{"de":"Every impossible problem is just a puzzle nobody solved yet.","en":"Every impossible problem is just a puzzle nobody solved yet."},"x":-463.89,"y":10.0,"r":464.0,"a":-91.23,"ring":4},{"id":"sc1","br":"sc","lv":"core","req":[],"empf":[],"icon":"triangle-alert","t":{"de":"Risiko & Sicherheit","en":"Risk & Safety"},"k":{"de":["Gefahren erkennen","Risikoeinschätzung","Prävention","persönliche Sicherheit"],"en":["Recognising dangers","Assessing risk","Prevention","Personal safety"]},"m":{"de":"Gefahr kündigt sich an. Meistens hört nur keiner hin.","en":"Danger announces itself. Mostly nobody listens."},"x":-64.0,"y":110.85,"r":128.0,"a":-150.0,"ring":0},{"id":"sc2","br":"sc","lv":"core","req":["sc1"],"empf":[],"icon":"radar","t":{"de":"Situationsbewusstsein","en":"Situational Awareness"},"k":{"de":["Lage erfassen","Prioritäten setzen","Umgebung beobachten","Informationen bewerten"],"en":["Reading the situation","Setting priorities","Observing your surroundings","Weighing information"]},"m":{"de":"Wo ist der Ausgang? Wenn du das gerade nicht weißt, bist du hier richtig.","en":"Where's the exit? If you don't know right now, you're in the right place."},"x":-51.3,"y":180.87,"r":188.0,"a":-164.17,"ring":1},{"id":"sc3","br":"sc","lv":"core","req":[],"empf":[],"icon":"phone-call","t":{"de":"Notfallkommunikation","en":"Emergency Communication"},"k":{"de":["Notruf","Signale","Informationen präzise übermitteln","Kommunikation unter Stress"],"en":["Emergency call","Signals","Passing on information precisely","Communicating under stress"]},"m":{"de":"Wer den Notruf wählt, muss wissen, was er sagt. Vielleicht hast du nur einen Versuch.","en":"Whoever makes the emergency call has to know what to say. You might get one shot."},"x":-94.02,"y":86.86,"r":128.0,"a":-132.73,"ring":0},{"id":"sc4","br":"sc","lv":"core","req":["sc1","sc3"],"empf":[],"icon":"cross","t":{"de":"Erste Hilfe","en":"First Aid"},"k":{"de":["Notfall erkennen","lebensrettende Sofortmaßnahmen","Erste Hilfe","Notfallversorgung"],"en":["Recognising an emergency","Life-saving first steps","First aid","Emergency care"]},"m":{"de":"Wissen rettet. Zögern nicht.","en":"Knowledge saves. Hesitation does not."},"x":-133.92,"y":131.95,"r":188.0,"a":-134.58,"ring":1},{"id":"sc5","br":"sc","lv":"core","req":["sc1"],"empf":["sc3"],"icon":"package","t":{"de":"Krisenvorbereitung","en":"Crisis Preparedness"},"k":{"de":["Notfallplan","Vorräte","Dokumente","Kommunikationswege","Evakuierung"],"en":["Emergency plan","Supplies","Documents","Lines of communication","Evacuation"]},"m":{"de":"Panik ist ein Plan, den man nicht gemacht hat.","en":"Panic is a plan you never made."},"x":-94.0,"y":162.81,"r":188.0,"a":-150.0,"ring":1},{"id":"sc6","br":"sc","lv":"core","req":["sc2"],"empf":[],"icon":"gauge","t":{"de":"Stress & Entscheidungsfähigkeit","en":"Stress & Decision-Making"},"k":{"de":["Stressreaktionen verstehen","Handlungsprioritäten","Konzentration unter Druck","Anpassungsfähigkeit"],"en":["Understanding stress reactions","Priorities for action","Concentration under pressure","Adaptability"]},"m":{"de":"Dein Kopf gibt vor dem Körper auf. Trainier ihn zuerst.","en":"Your mind gives up before your body. Train it first."},"x":-58.34,"y":241.04,"r":248.0,"a":-166.39,"ring":2},{"id":"sc7","br":"sc","lv":"core","req":["sc6"],"empf":["sc3"],"icon":"hand-helping","t":{"de":"Team & Kooperation","en":"Team & Cooperation"},"k":{"de":["Rollen","Aufgabenverteilung","Führung","gegenseitige Unterstützung"],"en":["Roles","Dividing tasks","Leadership","Supporting each other"]},"m":{"de":"Allein bist du schnell. Zusammen kommt ihr an.","en":"Alone you're fast. Together you get there."},"x":-103.89,"y":289.94,"r":308.0,"a":-160.29,"ring":3},{"id":"scA","br":"sc","lv":"spec","req":["sc5"],"empf":[],"icon":"building-2","t":{"de":"Urban Survival","en":"Urban Survival"},"k":{"de":["Blackout","Infrastruktur","Wasser","Lebensmittel","Selbstversorgung","Community Support"],"en":["Blackout","Infrastructure","Water","Food","Self-sufficiency","Community support"]},"m":{"de":"Die Stadt ist voller Werkzeug. Man muss es nur sehen.","en":"The city is full of tools. You just have to see them."},"x":-234.64,"y":326.42,"r":402.0,"a":-144.29,"ring":4},{"id":"scB","br":"sc","lv":"spec","req":["sc4"],"empf":["sc2"],"icon":"compass","t":{"de":"Outdoor Survival","en":"Outdoor Survival"},"k":{"de":["Orientierung","Navigation","Shelter","Feuer","Wasser","Nahrung","Signale","Wildniswissen"],"en":["Orientation","Navigation","Shelter","Fire","Water","Food","Signals","Wilderness knowledge"]},"m":{"de":"Da draußen zählt, was du kannst. Nicht, was du besitzt.","en":"Out there, what you can do counts. Not what you own."},"x":-288.6,"y":279.86,"r":402.0,"a":-134.12,"ring":4},{"id":"scC","br":"sc","lv":"spec","req":["sc4"],"empf":["sc5","sc7"],"icon":"siren","t":{"de":"Emergency Action","en":"Emergency Action"},"k":{"de":["Triage","Evakuierung","Rettungstechniken","Improvisation","Krisenführung","psychologische Erste Hilfe"],"en":["Triage","Evacuation","Rescue techniques","Improvisation","Crisis leadership","Psychological first aid"]},"m":{"de":"Die Lage fragt nicht, ob du bereit bist.","en":"The situation will not ask whether you are ready."},"x":-326.18,"y":234.97,"r":402.0,"a":-125.77,"ring":4},{"id":"scD","br":"sc","lv":"spec","req":["sc6"],"empf":[],"icon":"shield-half","t":{"de":"Self-Protection","en":"Self-Protection"},"k":{"de":["Gefahrenvermeidung","Flucht","Schutzverhalten","Selbstschutz"],"en":["Avoiding danger","Escape","Protective behaviour","Self-defence"]},"m":{"de":"Der beste Kampf ist der, den du nicht führen musst.","en":"The best fight is the one you never have to fight."},"x":-56.58,"y":398.0,"r":402.0,"a":-171.91,"ring":4},{"id":"scE","br":"sc","lv":"spec","req":["sc5"],"empf":[],"icon":"recycle","t":{"de":"Resilience Engineering","en":"Resilience Engineering"},"k":{"de":["Ressourcenmanagement","Energieversorgung","Krisenökonomie","Low-Tech-Lösungen","Reparatur","Recycling","Upcycling"],"en":["Resource management","Energy supply","Crisis economics","Low-tech solutions","Repair","Recycling","Upcycling"]},"m":{"de":"Wer sich selbst versorgt, muss nicht um Hilfe verhandeln.","en":"Those who provide for themselves never have to bargain for help."},"x":-192.28,"y":353.03,"r":402.0,"a":-151.42,"ring":4},{"id":"scF","br":"sc","lv":"spec","req":["scA","scE"],"empf":["sc7"],"icon":"blocks","t":{"de":"Rebuild Mode","en":"Rebuild Mode"},"k":{"de":["Community Rebuilding","Gesundheit nach Krisen","lokale Versorgung","Maker Skills","Lernen aus Krisen","Zukunftsplanung"],"en":["Rebuilding communities","Health after a crisis","Local supply","Maker skills","Learning from crises","Planning for the future"]},"m":{"de":"Nach dem Knall kommt der schwierige Teil. Wir bauen neu, und diesmal besser.","en":"After the bang comes the hard part. We rebuild, and better this time."},"x":-244.87,"y":394.12,"r":464.0,"a":-148.15,"ring":5},{"id":"wv1","br":"wv","lv":"core","req":[],"empf":[],"icon":"glasses","t":{"de":"Wahrnehmung & Perspektive","en":"Perception & Perspective"},"k":{"de":["Wahrnehmungsfilter","Perspektivwechsel","subjektive Erfahrung"],"en":["Perception filters","Changing perspective","Subjective experience"]},"m":{"de":"Wo du stehst, bestimmt, was du siehst. Also geh ab und zu ein paar Schritte.","en":"Where you stand decides what you see. So take a few steps now and then."},"x":-88.2,"y":-92.76,"r":128.0,"a":-43.56,"ring":0},{"id":"wv2","br":"wv","lv":"core","req":["wv1"],"empf":[],"icon":"search-check","t":{"de":"Wissen & Erkenntnis","en":"Knowledge & Insight"},"k":{"de":["Quellen beurteilen","Evidenz verstehen","Unsicherheit erkennen","wissenschaftliches Denken","epistemische Neugier"],"en":["Judging sources","Understanding evidence","Recognising uncertainty","Scientific thinking","Epistemic curiosity"]},"m":{"de":"Wissen gilt bis auf Widerruf. Genau das macht es so spannend.","en":"Knowledge holds until further notice. That is exactly what makes it exciting."},"x":-118.78,"y":-145.72,"r":188.0,"a":-39.18,"ring":1},{"id":"wv3","br":"wv","lv":"core","req":["wv2"],"empf":[],"icon":"book-open","t":{"de":"Narrative & Weltbilder","en":"Narratives & World Views"},"k":{"de":["Narrative","Filterblasen","kulturelle Prägung","Ideologien","persönliche Weltbilder"],"en":["Narratives","Filter bubbles","Cultural imprint","Ideologies","Personal world views"]},"m":{"de":"Jede Kultur erzählt sich die Welt. Wer erzählt dir deine?","en":"Every culture tells itself the world. Who tells you yours?"},"x":-149.07,"y":-198.19,"r":248.0,"a":-36.95,"ring":2},{"id":"wv4","br":"wv","lv":"core","req":[],"empf":[],"icon":"network","t":{"de":"Systemisches Denken","en":"Systems Thinking"},"k":{"de":["Zusammenhänge","Wechselwirkungen","Ursache & Wirkung","Rückkopplungen","Komplexität"],"en":["Connections","Interactions","Cause & effect","Feedback loops","Complexity"]},"m":{"de":"Zieh an einem Faden, und am anderen Ende bewegt sich etwas. Immer.","en":"Pull one thread and something moves at the other end. Always."},"x":-36.24,"y":-122.76,"r":128.0,"a":-16.45,"ring":0},{"id":"wv5","br":"wv","lv":"core","req":["wv3"],"empf":["wv4"],"icon":"landmark","t":{"de":"Mensch & Gesellschaft","en":"People & Society"},"k":{"de":["Kultur","soziale Systeme","Institutionen","gesellschaftliche Entwicklung"],"en":["Culture","Social systems","Institutions","Social development"]},"m":{"de":"Ein Mensch allein ist erstaunlich. Viele zusammen sind ein Rätsel.","en":"One person alone is astonishing. Many together are a riddle."},"x":-179.25,"y":-250.47,"r":308.0,"a":-35.59,"ring":3},{"id":"wv6","br":"wv","lv":"core","req":["wv4"],"empf":["wv2"],"icon":"earth","t":{"de":"Planetare Zusammenhänge","en":"Planetary Connections"},"k":{"de":["Ökosysteme","Biodiversität","Ressourcen","menschlicher Einfluss"],"en":["Ecosystems","Biodiversity","Resources","Human impact"]},"m":{"de":"Ohne Insekten bricht der Tisch zusammen, an dem du isst.","en":"Without insects, the table you eat at collapses."},"x":-66.82,"y":-175.73,"r":188.0,"a":-20.82,"ring":1},{"id":"wvA","br":"wv","lv":"spec","req":["wv2"],"empf":[],"icon":"atom","t":{"de":"Microcosm","en":"Microcosm"},"k":{"de":["Materie","Atome","Moleküle","Zellen","Leben","Körper","Mikroorganismen","Symbiosen"],"en":["Matter","Atoms","Molecules","Cells","Life","Body","Microorganisms","Symbioses"]},"m":{"de":"Fast nichts, und doch überall. Ein guter Anfang.","en":"Almost nothing, yet everywhere. A good place to start."},"x":-306.24,"y":-260.43,"r":402.0,"a":-49.62,"ring":4},{"id":"wvB","br":"wv","lv":"spec","req":["wv6"],"empf":["wvA"],"icon":"mountain-snow","t":{"de":"Planet Earth","en":"Planet Earth"},"k":{"de":["Erdsysteme","Ökosysteme","Biodiversität","Ressourcen","menschlicher Einfluss","Regeneration"],"en":["Earth systems","Ecosystems","Biodiversity","Resources","Human impact","Regeneration"]},"m":{"de":"Ein Staubkorn mit Meerblick. Dein Zuhause.","en":"A speck of dust with an ocean view. Your home."},"x":-67.17,"y":-396.35,"r":402.0,"a":-9.62,"ring":4},{"id":"wvC","br":"wv","lv":"spec","req":["wv5"],"empf":[],"icon":"scroll","t":{"de":"Civilization & Culture","en":"Civilization & Culture"},"k":{"de":["Mythen","Religionen","kulturelle Evolution","Ideologien","gesellschaftlicher Wandel","Mensch als Gestalter"],"en":["Myths","Religions","Cultural evolution","Ideologies","Social change","Humans as shapers"]},"m":{"de":"Mythen sind die ältesten Datenspeicher der Menschheit. Und erstaunlich fehlertolerant.","en":"Myths are humanity's oldest data storage. And remarkably fault-tolerant."},"x":-266.26,"y":-301.18,"r":402.0,"a":-41.48,"ring":4},{"id":"wvD","br":"wv","lv":"spec","req":["wv5"],"empf":[],"icon":"crown","t":{"de":"Power Systems","en":"Power Systems"},"k":{"de":["Macht","Einfluss","Politik","Geopolitik","Ressourcen","Wirtschaftssysteme","internationale Institutionen"],"en":["Power","Influence","Politics","Geopolitics","Resources","Economic systems","International institutions"]},"m":{"de":"Macht verschwindet nicht, wenn man wegsieht. Sie freut sich.","en":"Power does not vanish when you look away. It is delighted."},"x":-226.42,"y":-332.17,"r":402.0,"a":-34.28,"ring":4},{"id":"wvE","br":"wv","lv":"spec","req":["wvA"],"empf":["wv2"],"icon":"orbit","t":{"de":"Macrocosm","en":"Macrocosm"},"k":{"de":["Erde im Sonnensystem","Sterne","Galaxien","Ursprung des Universums","Zukunft des Kosmos","Mensch im All"],"en":["Earth in the solar system","Stars","Galaxies","Origin of the universe","Future of the cosmos","Humans in space"]},"m":{"de":"Und jetzt weißt du, wo du wohnst. Ungefähr.","en":"And now you know where you live. Roughly."},"x":-359.73,"y":-293.07,"r":464.0,"a":-50.83,"ring":5},{"id":"wvF","br":"wv","lv":"spec","req":["wvA"],"empf":["wv4"],"icon":"sigma","t":{"de":"Cosmic Code","en":"Cosmic Code"},"k":{"de":["Naturgesetze","Mathematik","Konstanten","Ordnung & Chaos","Fraktale","Grenzen & Unendlichkeiten","Modelle der Wirklichkeit"],"en":["Laws of nature","Mathematics","Constants","Order & chaos","Fractals","Limits & infinities","Models of reality"]},"m":{"de":"Das Universum rechnet. Erstaunlich, dass wir mitlesen dürfen.","en":"The universe calculates. Remarkable that we are allowed to read along."},"x":-324.36,"y":-331.8,"r":464.0,"a":-44.35,"ring":5},{"id":"wvG","br":"wv","lv":"spec","req":["wv5","wv6"],"empf":[],"icon":"bot","t":{"de":"Future Vision","en":"Future Vision"},"k":{"de":["Künstliche Intelligenz","Algorithmen","digitale Identität","Nachhaltigkeit","intergenerationale Verantwortung","Transhumanismus","Zukunftsszenarien"],"en":["Artificial intelligence","Algorithms","Digital identity","Sustainability","Responsibility across generations","Transhumanism","Future scenarios"]},"m":{"de":"Die Zukunft ist kein Ort, an dem man ankommt. Man baut ihn unterwegs.","en":"The future is not a place you arrive at. You build it on the way."},"x":-183.43,"y":-357.71,"r":402.0,"a":-27.15,"ring":4},{"id":"wvH","br":"wv","lv":"spec","req":["wvC","wvF"],"empf":["wv4"],"icon":"infinity","t":{"de":"Mind Expansion","en":"Mind Expansion"},"k":{"de":["große Fragen der Menschheit","Komplexitätsbewusstsein","Universalismus","philosophisches Denken","Perspektivwechsel"],"en":["Humanity's big questions","Awareness of complexity","Universalism","Philosophical thinking","Changing perspective"]},"m":{"de":"Die großen Fragen haben keine Eile. Du auch nicht.","en":"The big questions are in no hurry. Neither are you."},"x":-344.81,"y":-397.23,"r":526.0,"a":-40.96,"ring":6}];
 const EDGES=[{"s":"sg1","d":"sg2","pts":[[45.9,-119.49],[32.71,-168.66],[41.23,-183.42]]},{"s":"sg1","d":"sg3","pts":[[45.9,-119.49],[76.15,-171.89]]},{"s":"sg2","d":"sg5","pts":[[41.23,-183.42],[25.13,-243.53],[26.87,-246.54]]},{"s":"sg4","d":"sg6","pts":[[95.43,-85.3],[136.41,-96.28],[147.86,-116.1]]},{"s":"sg6","d":"sg7","pts":[[147.86,-116.1],[188.84,-127.09],[200.08,-146.54]]},{"s":"sg5","d":"sgA","pts":[[26.87,-246.54],[10.76,-306.64],[62.95,-397.04]]},{"s":"sg3","d":"sgB","pts":[[76.15,-171.89],[178.62,-349.38],[192.28,-353.04]]},{"s":"sg3","d":"sgC","pts":[[76.15,-171.89],[199.09,-204.83],[258.55,-307.82]]},{"s":"sgB","d":"sgD","pts":[[192.28,-353.04],[223.28,-406.74]]},{"s":"sg2","d":"sgE","pts":[[41.23,-183.42],[145.94,-364.78],[143.02,-375.7]]},{"s":"lc2","d":"lc3","pts":[[121.59,-40.0],[126.59,-45.0],[182.53,-45.0]]},{"s":"lc1","d":"lc3","pts":[[128.0,-0.0],[173.0,-45.0],[182.53,-45.0]]},{"s":"lc1","d":"lc4","pts":[[128.0,-0.0],[132.0,-4.0],[187.96,-4.0]]},{"s":"lc5","d":"lc6","pts":[[121.59,40.0],[129.59,32.0],[185.26,32.0]]},{"s":"lc5","d":"lc7","pts":[[121.59,40.0],[151.59,70.0],[174.48,70.0]]},{"s":"lc6","d":"lc8","pts":[[185.26,32.0],[227.31,32.0],[243.31,48.0]]},{"s":"lc7","d":"lc8","pts":[[174.48,70.0],[197.9,70.0],[219.9,48.0],[243.31,48.0]]},{"s":"lc3","d":"lcA","pts":[[182.53,-45.0],[287.53,-150.0],[372.97,-150.0]]},{"s":"lc6","d":"lcB","pts":[[185.26,32.0],[227.26,-10.0],[401.88,-10.0]]},{"s":"lc4","d":"lcC","pts":[[187.96,-4.0],[293.96,-110.0],[386.66,-110.0]]},{"s":"lc7","d":"lcD","pts":[[174.48,70.0],[214.48,110.0],[260.0,110.0],[300.0,150.0],[372.97,150.0]]},{"s":"lc6","d":"lcE","pts":[[185.26,32.0],[277.26,-60.0],[397.5,-60.0]]},{"s":"lc8","d":"lcF","pts":[[243.31,48.0],[255.31,60.0],[397.5,60.0]]},{"s":"sc1","d":"sc2","pts":[[-64.0,110.85],[-47.16,173.69],[-51.3,180.87]]},{"s":"sc1","d":"sc4","pts":[[-64.0,110.85],[-65.62,113.65],[-133.92,131.95]]},{"s":"sc3","d":"sc4","pts":[[-94.02,86.86],[-110.42,91.25],[-133.92,131.95]]},{"s":"sc1","d":"sc5","pts":[[-64.0,110.85],[-94.0,162.81]]},{"s":"sc2","d":"sc6","pts":[[-51.3,180.87],[-42.52,213.65],[-58.34,241.04]]},{"s":"sc6","d":"sc7","pts":[[-58.34,241.04],[-78.83,246.53],[-103.89,289.94]]},{"s":"sc5","d":"scA","pts":[[-94.0,162.81],[-148.64,177.45],[-234.64,326.42]]},{"s":"sc4","d":"scB","pts":[[-133.92,131.95],[-215.88,153.92],[-288.6,279.86]]},{"s":"sc4","d":"scC","pts":[[-133.92,131.95],[-215.88,153.92],[-225.26,170.16],[-300.39,190.3],[-326.18,234.97]]},{"s":"sc6","d":"scD","pts":[[-58.34,241.04],[-29.05,350.33],[-56.58,398.0]]},{"s":"sc5","d":"scE","pts":[[-94.0,162.81],[-90.34,176.47],[-192.28,353.03]]},{"s":"scA","d":"scF","pts":[[-234.64,326.42],[-254.02,359.97],[-244.87,394.12]]},{"s":"scE","d":"scF","pts":[[-192.28,353.03],[-210.72,384.98],[-244.87,394.12]]},{"s":"kr1","d":"kr2","pts":[[-121.59,40.0],[-131.59,50.0],[-181.23,50.01]]},{"s":"kr3","d":"kr4","pts":[[-128.0,-0.0],[-156.0,-28.0],[-185.91,-28.0]]},{"s":"kr4","d":"kr6","pts":[[-185.91,-28.0],[-213.59,-28.0],[-241.6,-56.0]]},{"s":"kr5","d":"kr6","pts":[[-121.59,-39.99],[-137.59,-56.0],[-241.6,-56.0]]},{"s":"kr3","d":"krA","pts":[[-128.0,-0.0],[-138.0,10.0],[-401.88,10.0]]},{"s":"kr1","d":"krB","pts":[[-121.59,40.0],[-165.59,84.0],[-215.0,84.0],[-281.0,150.0],[-372.96,150.0]]},{"s":"krB","d":"krC","pts":[[-372.96,150.0],[-439.08,150.0]]},{"s":"kr2","d":"krD","pts":[[-181.23,50.01],[-260.0,50.0],[-305.0,95.0],[-390.61,95.0]]},{"s":"kr5","d":"krE","pts":[[-121.59,-39.99],[-165.59,-84.01],[-340.0,-84.0],[-361.0,-105.01],[-388.05,-105.0]]},{"s":"kr5","d":"krF","pts":[[-121.59,-39.99],[-165.59,-84.01],[-225.0,-84.0],[-301.0,-159.99],[-368.79,-160.01]]},{"s":"kr2","d":"krG","pts":[[-181.23,50.01],[-423.9,50.0],[-463.89,10.0]]},{"s":"kr6","d":"krG","pts":[[-241.6,-56.0],[-272.6,-24.99],[-428.8,-25.0],[-463.8,9.99],[-463.89,10.0]]},{"s":"ko1","d":"ko3","pts":[[95.44,85.3],[102.27,87.13],[130.24,135.58]]},{"s":"ko2","d":"ko5","pts":[[26.15,125.3],[24.32,132.13],[52.29,180.58]]},{"s":"ko5","d":"ko6","pts":[[52.29,180.58],[86.44,189.73],[106.27,224.07]]},{"s":"ko4","d":"ko6","pts":[[64.0,110.85],[113.59,196.75],[106.27,224.07]]},{"s":"ko2","d":"koA","pts":[[26.15,125.3],[10.05,185.41],[39.75,236.86],[13.77,333.84],[51.23,398.73]]},{"s":"ko3","d":"koB","pts":[[130.24,135.58],[253.18,168.52],[306.24,260.42]]},{"s":"ko6","d":"koC","pts":[[106.27,224.07],[174.58,242.37],[226.42,332.17]]},{"s":"ko6","d":"koD","pts":[[106.27,224.07],[98.95,251.39],[165.36,366.41]]},{"s":"koB","d":"koE","pts":[[306.24,260.42],[319.9,264.08],[345.95,309.21]]},{"s":"ko5","d":"koF","pts":[[52.29,180.58],[68.53,208.7],[48.4,283.83],[108.08,387.2]]},{"s":"wv1","d":"wv2","pts":[[-88.2,-92.76],[-118.78,-145.72]]},{"s":"wv2","d":"wv3","pts":[[-118.78,-145.72],[-149.07,-198.19]]},{"s":"wv3","d":"wv5","pts":[[-149.07,-198.19],[-179.25,-250.47]]},{"s":"wv4","d":"wv6","pts":[[-36.24,-122.76],[-66.82,-175.73]]},{"s":"wv2","d":"wvA","pts":[[-118.78,-145.72],[-262.21,-184.16],[-306.24,-260.43]]},{"s":"wv6","d":"wvB","pts":[[-66.82,-175.73],[-26.55,-325.99],[-67.17,-396.35]]},{"s":"wv5","d":"wvC","pts":[[-179.25,-250.47],[-247.55,-268.77],[-266.26,-301.18]]},{"s":"wv5","d":"wvD","pts":[[-179.25,-250.47],[-226.42,-332.17]]},{"s":"wvA","d":"wvE","pts":[[-306.24,-260.43],[-347.22,-271.4],[-359.73,-293.07]]},{"s":"wvA","d":"wvF","pts":[[-306.24,-260.43],[-298.92,-287.75],[-324.36,-331.8]]},{"s":"wv5","d":"wvG","pts":[[-179.25,-250.47],[-160.94,-318.77],[-183.43,-357.71]]},{"s":"wv6","d":"wvG","pts":[[-66.82,-175.73],[-169.77,-354.05],[-183.43,-357.71]]},{"s":"wvC","d":"wvH","pts":[[-266.26,-301.18],[-317.49,-389.9],[-344.81,-397.23]]},{"s":"wvF","d":"wvH","pts":[[-324.36,-331.8],[-350.3,-376.73],[-344.81,-397.23]]}];
 const ICONS={"arrow-left-right":[["path",{"d":"M8 3 4 7l4 4"}],["path",{"d":"M4 7h16"}],["path",{"d":"m16 21 4-4-4-4"}],["path",{"d":"M20 17H4"}]],"atom":[["circle",{"cx":"12","cy":"12","r":"1"}],["path",{"d":"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"}],["path",{"d":"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"}]],"blocks":[["rect",{"width":"7","height":"7","x":"14","y":"3","rx":"1"}],["path",{"d":"M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"}]],"book-open":[["path",{"d":"M12 7v14"}],["path",{"d":"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"}]],"bot":[["path",{"d":"M12 8V4H8"}],["rect",{"width":"16","height":"12","x":"4","y":"8","rx":"2"}],["path",{"d":"M2 14h2"}],["path",{"d":"M20 14h2"}],["path",{"d":"M15 13v2"}],["path",{"d":"M9 13v2"}]],"brain":[["path",{"d":"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"}],["path",{"d":"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"}],["path",{"d":"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"}],["path",{"d":"M17.599 6.5a3 3 0 0 0 .399-1.375"}],["path",{"d":"M6.003 5.125A3 3 0 0 0 6.401 6.5"}],["path",{"d":"M3.477 10.896a4 4 0 0 1 .585-.396"}],["path",{"d":"M19.938 10.5a4 4 0 0 1 .585.396"}],["path",{"d":"M6 18a4 4 0 0 1-1.967-.516"}],["path",{"d":"M19.967 17.484A4 4 0 0 1 18 18"}]],"briefcase":[["path",{"d":"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"}],["rect",{"width":"20","height":"14","x":"2","y":"6","rx":"2"}]],"building-2":[["path",{"d":"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"}],["path",{"d":"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"}],["path",{"d":"M10 6h4"}],["path",{"d":"M10 10h4"}],["path",{"d":"M10 14h4"}],["path",{"d":"M10 18h4"}]],"calendar-check":[["path",{"d":"M8 2v4"}],["path",{"d":"M16 2v4"}],["rect",{"width":"18","height":"18","x":"3","y":"4","rx":"2"}],["path",{"d":"M3 10h18"}],["path",{"d":"m9 16 2 2 4-4"}]],"chef-hat":[["path",{"d":"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"}],["path",{"d":"M6 17h12"}]],"coffee":[["path",{"d":"M10 2v2"}],["path",{"d":"M14 2v2"}],["path",{"d":"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"}],["path",{"d":"M6 2v2"}]],"compass":[["path",{"d":"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}],["circle",{"cx":"12","cy":"12","r":"10"}]],"cross":[["path",{"d":"M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z"}]],"crown":[["path",{"d":"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"}],["path",{"d":"M5 21h14"}]],"drama":[["path",{"d":"M10 11h.01"}],["path",{"d":"M14 6h.01"}],["path",{"d":"M18 6h.01"}],["path",{"d":"M6.5 13.1h.01"}],["path",{"d":"M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"}],["path",{"d":"M17.4 9.9c-.8.8-2 .8-2.8 0"}],["path",{"d":"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"}],["path",{"d":"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"}]],"ear":[["path",{"d":"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"}],["path",{"d":"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"}]],"earth":[["path",{"d":"M21.54 15H17a2 2 0 0 0-2 2v4.54"}],["path",{"d":"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"}],["path",{"d":"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"}],["circle",{"cx":"12","cy":"12","r":"10"}]],"eye":[["path",{"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],["circle",{"cx":"12","cy":"12","r":"3"}]],"feather":[["path",{"d":"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"}],["path",{"d":"M16 8 2 22"}],["path",{"d":"M17.5 15H9"}]],"fingerprint":[["path",{"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],["path",{"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],["path",{"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],["path",{"d":"M2 12a10 10 0 0 1 18-6"}],["path",{"d":"M2 16h.01"}],["path",{"d":"M21.8 16c.2-2 .131-5.354 0-6"}],["path",{"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],["path",{"d":"M8.65 22c.21-.66.45-1.32.57-2"}],["path",{"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}]],"flask-conical":[["path",{"d":"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],["path",{"d":"M6.453 15h11.094"}],["path",{"d":"M8.5 2h7"}]],"focus":[["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}]],"gauge":[["path",{"d":"m12 14 4-4"}],["path",{"d":"M3.34 19a10 10 0 1 1 17.32 0"}]],"glasses":[["circle",{"cx":"6","cy":"15","r":"4"}],["circle",{"cx":"18","cy":"15","r":"4"}],["path",{"d":"M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"}],["path",{"d":"M2.5 13 5 7c.7-1.3 1.4-2 3-2"}],["path",{"d":"M21.5 13 19 7c-.7-1.3-1.5-2-3-2"}]],"hammer":[["path",{"d":"m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"}],["path",{"d":"m18 15 4-4"}],["path",{"d":"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"}]],"hand":[["path",{"d":"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"}],["path",{"d":"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"}],["path",{"d":"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"}],["path",{"d":"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"}]],"hand-helping":[["path",{"d":"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"}],["path",{"d":"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"}],["path",{"d":"m2 13 6 6"}]],"handshake":[["path",{"d":"m11 17 2 2a1 1 0 1 0 3-3"}],["path",{"d":"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"}],["path",{"d":"m21 3 1 11h-2"}],["path",{"d":"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"}],["path",{"d":"M3 4h8"}]],"heart":[["path",{"d":"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}]],"heart-handshake":[["path",{"d":"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}],["path",{"d":"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"}],["path",{"d":"m18 15-2-2"}],["path",{"d":"m15 18-2-2"}]],"heart-pulse":[["path",{"d":"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"}],["path",{"d":"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"}]],"hourglass":[["path",{"d":"M5 22h14"}],["path",{"d":"M5 2h14"}],["path",{"d":"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"}],["path",{"d":"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"}]],"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}]],"house-plug":[["path",{"d":"M10 12V8.964"}],["path",{"d":"M14 12V8.964"}],["path",{"d":"M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z"}],["path",{"d":"M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2"}]],"infinity":[["path",{"d":"M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"}]],"key-round":[["path",{"d":"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"}],["circle",{"cx":"16.5","cy":"7.5","r":".5","fill":"currentColor"}]],"landmark":[["line",{"x1":"3","x2":"21","y1":"22","y2":"22"}],["line",{"x1":"6","x2":"6","y1":"18","y2":"11"}],["line",{"x1":"10","x2":"10","y1":"18","y2":"11"}],["line",{"x1":"14","x2":"14","y1":"18","y2":"11"}],["line",{"x1":"18","x2":"18","y1":"18","y2":"11"}],["polygon",{"points":"12 2 20 7 4 7"}]],"lightbulb":[["path",{"d":"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"}],["path",{"d":"M9 18h6"}],["path",{"d":"M10 22h4"}]],"list-filter":[["path",{"d":"M3 6h18"}],["path",{"d":"M7 12h10"}],["path",{"d":"M10 18h4"}]],"megaphone":[["path",{"d":"m3 11 18-5v12L3 14v-3z"}],["path",{"d":"M11.6 16.8a3 3 0 1 1-5.8-1.6"}]],"message-square-dashed":[["path",{"d":"M10 17H7l-4 4v-7"}],["path",{"d":"M14 17h1"}],["path",{"d":"M14 3h1"}],["path",{"d":"M19 3a2 2 0 0 1 2 2"}],["path",{"d":"M21 14v1a2 2 0 0 1-2 2"}],["path",{"d":"M21 9v1"}],["path",{"d":"M3 9v1"}],["path",{"d":"M5 3a2 2 0 0 0-2 2"}],["path",{"d":"M9 3h1"}]],"message-square-text":[["path",{"d":"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"}],["path",{"d":"M13 8H7"}],["path",{"d":"M17 12H7"}]],"messages-square":[["path",{"d":"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"}],["path",{"d":"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"}]],"mic":[["path",{"d":"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2"}],["line",{"x1":"12","x2":"12","y1":"19","y2":"22"}]],"milestone":[["path",{"d":"M12 13v8"}],["path",{"d":"M12 3v3"}],["path",{"d":"M4 6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h13a2 2 0 0 0 1.152-.365l3.424-2.317a1 1 0 0 0 0-1.635l-3.424-2.318A2 2 0 0 0 17 6z"}]],"mountain-snow":[["path",{"d":"m8 3 4 8 5-5 5 15H2L8 3z"}],["path",{"d":"M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"}]],"music":[["path",{"d":"M9 18V5l12-2v13"}],["circle",{"cx":"6","cy":"18","r":"3"}],["circle",{"cx":"18","cy":"16","r":"3"}]],"network":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"}],["path",{"d":"M12 12V8"}]],"orbit":[["circle",{"cx":"12","cy":"12","r":"3"}],["circle",{"cx":"19","cy":"5","r":"2"}],["circle",{"cx":"5","cy":"19","r":"2"}],["path",{"d":"M10.4 21.9a10 10 0 0 0 9.941-15.416"}],["path",{"d":"M13.5 2.1a10 10 0 0 0-9.841 15.416"}]],"package":[["path",{"d":"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"}],["path",{"d":"M12 22V12"}],["path",{"d":"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"}],["path",{"d":"m7.5 4.27 9 5.15"}]],"palette":[["circle",{"cx":"13.5","cy":"6.5","r":".5","fill":"currentColor"}],["circle",{"cx":"17.5","cy":"10.5","r":".5","fill":"currentColor"}],["circle",{"cx":"8.5","cy":"7.5","r":".5","fill":"currentColor"}],["circle",{"cx":"6.5","cy":"12.5","r":".5","fill":"currentColor"}],["path",{"d":"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"}]],"pen-tool":[["path",{"d":"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"}],["path",{"d":"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"}],["path",{"d":"m2.3 2.3 7.286 7.286"}],["circle",{"cx":"11","cy":"11","r":"2"}]],"phone-call":[["path",{"d":"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"}],["path",{"d":"M14.05 2a9 9 0 0 1 8 7.94"}],["path",{"d":"M14.05 6A5 5 0 0 1 18 10"}]],"plane":[["path",{"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"}]],"radar":[["path",{"d":"M19.07 4.93A10 10 0 0 0 6.99 3.34"}],["path",{"d":"M4 6h.01"}],["path",{"d":"M2.29 9.62A10 10 0 1 0 21.31 8.35"}],["path",{"d":"M16.24 7.76A6 6 0 1 0 8.23 16.67"}],["path",{"d":"M12 18h.01"}],["path",{"d":"M17.99 11.66A6 6 0 0 1 15.77 16.67"}],["circle",{"cx":"12","cy":"12","r":"2"}],["path",{"d":"m13.41 10.59 5.66-5.66"}]],"recycle":[["path",{"d":"M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"}],["path",{"d":"M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"}],["path",{"d":"m14 16-3 3 3 3"}],["path",{"d":"M8.293 13.596 7.196 9.5 3.1 10.598"}],["path",{"d":"m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"}],["path",{"d":"m13.378 9.633 4.096 1.098 1.097-4.096"}]],"rocket":[["path",{"d":"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"}],["path",{"d":"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"}],["path",{"d":"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"}],["path",{"d":"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"}]],"rotate-3d":[["path",{"d":"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2"}],["path",{"d":"m15.194 13.707 3.814 1.86-1.86 3.814"}],["path",{"d":"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4"}]],"scale":[["path",{"d":"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"}],["path",{"d":"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"}],["path",{"d":"M7 21h10"}],["path",{"d":"M12 3v18"}],["path",{"d":"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"}]],"scan-search":[["path",{"d":"M3 7V5a2 2 0 0 1 2-2h2"}],["path",{"d":"M17 3h2a2 2 0 0 1 2 2v2"}],["path",{"d":"M21 17v2a2 2 0 0 1-2 2h-2"}],["path",{"d":"M7 21H5a2 2 0 0 1-2-2v-2"}],["circle",{"cx":"12","cy":"12","r":"3"}],["path",{"d":"m16 16-1.9-1.9"}]],"scroll":[["path",{"d":"M19 17V5a2 2 0 0 0-2-2H4"}],["path",{"d":"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"}]],"search-check":[["path",{"d":"m8 11 2 2 4-4"}],["circle",{"cx":"11","cy":"11","r":"8"}],["path",{"d":"m21 21-4.3-4.3"}]],"shield-half":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{"d":"M12 22V2"}]],"sigma":[["path",{"d":"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"}]],"section":[["path",{"d":"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0"}],["path",{"d":"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0"}]],"siren":[["path",{"d":"M7 18v-6a5 5 0 1 1 10 0v6"}],["path",{"d":"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"}],["path",{"d":"M21 12h1"}],["path",{"d":"M18.5 4.5 18 5"}],["path",{"d":"M2 12h1"}],["path",{"d":"M12 2v1"}],["path",{"d":"m4.929 4.929.707.707"}],["path",{"d":"M12 12v6"}]],"smartphone":[["rect",{"width":"14","height":"20","x":"5","y":"2","rx":"2","ry":"2"}],["path",{"d":"M12 18h.01"}]],"sparkles":[["path",{"d":"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"}],["path",{"d":"M20 3v4"}],["path",{"d":"M22 5h-4"}],["path",{"d":"M4 17v2"}],["path",{"d":"M5 18H3"}]],"split":[["path",{"d":"M16 3h5v5"}],["path",{"d":"M8 3H3v5"}],["path",{"d":"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"}],["path",{"d":"m15 9 6-6"}]],"sprout":[["path",{"d":"M7 20h10"}],["path",{"d":"M10 20c5.5-2.5.8-6.4 3-10"}],["path",{"d":"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"}],["path",{"d":"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"}]],"stamp":[["path",{"d":"M5 22h14"}],["path",{"d":"M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"}],["path",{"d":"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"}]],"swords":[["polyline",{"points":"14.5 17.5 3 6 3 3 6 3 17.5 14.5"}],["line",{"x1":"13","x2":"19","y1":"19","y2":"13"}],["line",{"x1":"16","x2":"20","y1":"16","y2":"20"}],["line",{"x1":"19","x2":"21","y1":"21","y2":"19"}],["polyline",{"points":"14.5 6.5 18 3 21 3 21 6 17.5 9.5"}],["line",{"x1":"5","x2":"9","y1":"14","y2":"18"}],["line",{"x1":"7","x2":"4","y1":"17","y2":"20"}],["line",{"x1":"3","x2":"5","y1":"19","y2":"21"}]],"target":[["circle",{"cx":"12","cy":"12","r":"10"}],["circle",{"cx":"12","cy":"12","r":"6"}],["circle",{"cx":"12","cy":"12","r":"2"}]],"trending-up":[["polyline",{"points":"22 7 13.5 15.5 8.5 10.5 2 17"}],["polyline",{"points":"16 7 22 7 22 13"}]],"triangle-alert":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{"d":"M12 9v4"}],["path",{"d":"M12 17h.01"}]],"users-round":[["path",{"d":"M18 21a8 8 0 0 0-16 0"}],["circle",{"cx":"10","cy":"8","r":"5"}],["path",{"d":"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"}]],"wallet":[["path",{"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],["path",{"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}]],"waves":[["path",{"d":"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"}],["path",{"d":"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"}],["path",{"d":"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"}]]};
@@ -679,17 +669,17 @@ for(const b of BRANCHES){
    und Sigille bleibt. Eine aehnliche Abbildung statt einer radialen Stauchung, weil nur sie gerade Linien gerade,
    45-Grad-Knicke rechtwinklig und gemeinsame Linienstuecke deckungsgleich laesst. Beim Oeffnen eines Astes laeuft
    jeder Punkt auf seinen Platz im Astbild: morph 0 ist die Totale, morph 1 das Astbild.
-   Fassung 4 (kompakt) schiebt die Aeste weniger weit hinaus, weil innen nur noch die kleine Sigillbahn Platz braucht.
-   So stehen die Aeste dichter beieinander und der Baum wirkt gefuellter. Solange OV_T nicht negativ wird, bleibt dabei
-   jeder Ast in seinem Sektor, denn das Astbild selbst ist sektorsicher. */
-const R_CORE0=128, OV_K=.8, OV_R0=STIL.kompakt?170:250, OV_T=OV_R0-R_CORE0*OV_K, ROOT_R=STIL.kompakt?122:200;
+   Die Aeste werden nur so weit hinausgeschoben, wie innen die kleine Sigillbahn Platz braucht. So stehen sie dicht
+   beieinander und der Baum wirkt gefuellt. Solange OV_T nicht negativ wird, bleibt dabei jeder Ast in seinem Sektor,
+   denn das Astbild selbst ist sektorsicher. */
+const R_CORE0=128, OV_K=.8, OV_R0=170, OV_T=OV_R0-R_CORE0*OV_K, ROOT_R=122;
 const achse=br=>{const A=rad(BR[br].angle);return[Math.sin(A),-Math.cos(A)];};
 function at(x,y,k,br){
   const s=OV_K+(1-OV_K)*k, t=OV_T*(1-k), d=achse(br);
   return [x*s+d[0]*t, y*s+d[1]*t];
 }
 let morph=0;
-/* Fassung 3 (DREHEN): Im Ast- und Kursbild dreht sich der ganze Baum um seine Mitte, bis der aktive Ast rechts liegt,
+/* Im Ast- und Kursbild dreht sich der ganze Baum um seine Mitte, bis der aktive Ast rechts liegt,
    dort wo in der Totalen Life Craft steht. Auf Bildschirmen im Querformat ist der Ast so immer gut zu sehen. Symbole und
    Beschriftungen drehen gegen, damit sie aufrecht bleiben. rot ist der aktuelle Drehwinkel im Uhrzeigersinn. */
 let rot=0;
@@ -697,7 +687,6 @@ const ZIELRICHTUNG=90;
 function dreh(x,y,deg){const a=rad(deg),c=Math.cos(a),s_=Math.sin(a);return [x*c-y*s_,x*s_+y*c];}
 /* Naechster Winkel, der den Ast nach rechts bringt, auf dem kuerzeren Weg vom aktuellen Stand aus */
 function rotFuer(b){
-  if(!DREHEN)return 0;
   const ziel=b?ZIELRICHTUNG-b.angle:0;
   return rot+(((ziel-rot)%360)+540)%360-180;
 }
@@ -818,11 +807,10 @@ function drawSigil(svg,kind,c1,c2,scale,halb,fein){
 drawSigil($('sigil-nova-l'),'supernova',PAL.nova.c1,PAL.nova.c2,1,true);
 drawSigil($('sigil-dorian-l'),'bars',PAL.dorian.c1,PAL.dorian.c2,1,true);
 drawSigil($('sigil-aether-l'),'circuit',PAL.aether.c1,PAL.aether.c2,1,true);
-/* Fassung 4: Der farbige Strich jeder Mentorwelt steht auf halber Hoehe zwischen dem Ende des Textes und dem Ende des
+/* Der farbige Strich jeder Mentorwelt steht auf halber Hoehe zwischen dem Ende des Textes und dem Ende des
    Abschnitts, unabhaengig von der Bildschirmgroesse. Gesetzt wird --sky-h, damit Dorians Skyline mit dem Strich wandert.
    Gemessen ueber offsetTop, weil die Einblendung den Text beim Erscheinen noch verschiebt. */
 function strichSetzen(){
-  if(!STIL.strichmitte)return;
   document.querySelectorAll('.world').forEach(sec=>{
     const t=sec.querySelector('.m-text'); if(!t)return;
     let y=t.offsetHeight,e=t; while(e&&e!==sec){y+=e.offsetTop;e=e.offsetParent;}
@@ -830,7 +818,6 @@ function strichSetzen(){
     sec.style.setProperty('--sky-h',(abstand/.7).toFixed(1)+'px');
   });
 }
-if(STIL.spiegelaether)document.body.classList.add('spiegel-aether');
 strichSetzen();
 addEventListener('resize',strichSetzen);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(strichSetzen);
@@ -850,18 +837,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(strichSetzen);
 
 /* ------------------------- Kurssymbole und Status -------------------------
    Status S4 (Rahmenform): Kerne rund, Spezialisierungen als Sechseck. Die Helligkeit haengt allein am Status,
-   nie an der Ansicht. Symbolfarbe Z2 (Versatz): eine Kopie des Symbols in der Zweitfarbe liegt leicht versetzt
-   dahinter, so tragen beide Mentorfarben jedes Symbol. */
+   nie an der Ansicht. Die Symbole zeigen nur die Erstfarbe des Astes, das wirkt ruhiger als ein farbiger Versatz. */
 const PROGRESS=55;
 function glyph(p,n,size,prim,sec,op){
   const g=el(p,'g',op!=null?{opacity:op}:{});
   const tr=`translate(${-size/2} ${-size/2}) scale(${size/24})`;
   const base={fill:'none','stroke-width':prim===BG?1.8:1.6,'stroke-linecap':'round','stroke-linejoin':'round'};
-  /* Z2 Versatz: Kopie in der Zweitfarbe dahinter. Fassung 4 zeigt nur die Erstfarbe, das wirkt ruhiger. */
-  if(!STIL.erstfarbe){
-    const back=el(g,'g',Object.assign({transform:tr+' translate(1.4 1.4)',stroke:sec,opacity:.95},base));
-    for(const [t,a] of ICONS[n.icon])el(back,t,a);
-  }
   const front=el(g,'g',Object.assign({transform:tr,stroke:prim},base));
   for(const [t,a] of ICONS[n.icon])el(front,t,a);
   return g;
@@ -898,8 +879,8 @@ function drawDot(p,n,st){
 const BASE_VB={x:-580,y:-580,w:1160,h:1160};
 /* Die Totale braucht quer mehr Platz als hoch, weil die seitlichen Astnamen aussen stehen. Im Hochformat
    bestimmt die Breite den Ausschnitt, dann wird er groesser gewaehlt. */
-/* der kompakte Baum ist rundum um das kleinere OV_R0 schmaler, die Totale zoomt entsprechend naeher heran */
-const homeSize=()=>((scene.clientWidth||900)<(scene.clientHeight||700)*1.15?1560:1220)-2*(250-OV_R0);
+/* Groesse des Ausschnitts der Totalen, im Hochformat groesser, damit der Baum in die Breite passt */
+const homeSize=()=>((scene.clientWidth||900)<(scene.clientHeight||700)*1.15?1560:1220)-160;
 const scene=$('scene');
 const svg=document.createElementNS(NS,'svg');
 svg.setAttribute('viewBox',`${BASE_VB.x} ${BASE_VB.y} ${BASE_VB.w} ${BASE_VB.h}`);
@@ -910,22 +891,18 @@ el(grad,'stop',{offset:'0%','stop-color':css('--st-accent-a')});
 el(grad,'stop',{offset:'100%','stop-color':css('--st-accent-b')});
 const world=el(svg,'g',{});
 
-const gWedge=el(world,'g',{}), gDet=el(world,'g',{class:'detail'}), gRing=el(world,'g',{class:'detail'}), gOv=el(world,'g',{class:'ov'}),
+const gWedge=el(world,'g',{}), gDet=el(world,'g',{class:'detail'}), gOv=el(world,'g',{class:'ov'}),
       gEdge=el(world,'g',{}), gNode=el(world,'g',{}), gFan=el(world,'g',{class:'fan'}), gCenter=el(world,'g',{});
 
 /* Zentrum: Klick fuehrt zurueck zur Totalen. */
-if(!STIL.erde){
-  el(gCenter,'circle',{cx:0,cy:0,r:34,class:'center-ring',stroke:'url(#brand)'});
-  el(gCenter,'circle',{cx:0,cy:0,r:8,fill:'url(#brand)'});
-}
-/* Fassung 5: In der Mitte steht die Erde als Punktglobus. Das Land besteht aus Punkten im Markenverlauf, passend zu den
+/* In der Mitte steht die Erde als Punktglobus. Das Land besteht aus Punkten im Markenverlauf, passend zu den
    gepunkteten Umlaufbahnen; darunter liegt ein dunkler Ozean, darueber eine Schattierung, die der Kugel Tiefe gibt, und ein
    feiner Saum als Atmosphaere. Punkte zum Rand hin werden kleiner und blasser. Die Erde dreht sich langsam um ihre Achse
    (eine Umdrehung in zwei Minuten), macht die Drehung des Baums aber nicht mit: Norden bleibt immer oben. Bei reduzierter
    Bewegung steht sie still mit Europa und Afrika vorn. */
-const ERDE_R=32, ERDE_NEIGUNG=18, gErde=STIL.erde?el(gCenter,'g',{}):null, erdeBand=[];
+const ERDE_R=32, ERDE_NEIGUNG=18, gErde=el(gCenter,'g',{}), erdeBand=[];
 let erdeDreh=15, erdeNetz=null;
-if(STIL.erde){
+{
   /* der Landverlauf liegt in Nutzerkoordinaten, damit alle drei Tiefenbaender an derselben Stelle dieselbe Farbe haben */
   const lg=el(defs,'linearGradient',{id:'erdeLand',gradientUnits:'userSpaceOnUse',x1:-ERDE_R,y1:-ERDE_R,x2:ERDE_R,y2:ERDE_R});
   el(lg,'stop',{offset:'0%','stop-color':css('--st-accent-a')});
@@ -947,7 +924,6 @@ if(STIL.erde){
 }
 /* Rechtwinklige Parallelprojektion der Kugel, leicht von oben gesehen; z > 0 ist die sichtbare Seite */
 function erdeLage(){
-  if(!STIL.erde)return;
   const p0=rad(ERDE_NEIGUNG), sp=Math.sin(p0), cp=Math.cos(p0), R=ERDE_R, f=v=>v.toFixed(2);
   const proj=(lat,lon)=>{const a=rad(lat), b=rad(lon-erdeDreh), ca=Math.cos(a);
     return [ca*Math.sin(b)*R, -(cp*Math.sin(a)-sp*ca*Math.cos(b))*R, sp*Math.sin(a)+cp*ca*Math.cos(b)];};
@@ -965,7 +941,7 @@ function erdeLage(){
   erdeNetz.setAttribute('d',n);
   gErde.setAttribute('transform',rot?`rotate(${(-rot).toFixed(3)})`:'');
 }
-if(STIL.erde&&!REDUCED){
+if(!REDUCED){
   const t0=performance.now();
   const lauf=now=>{erdeDreh=15-((now-t0)/1000)*3;erdeLage();requestAnimationFrame(lauf);};
   requestAnimationFrame(lauf);
@@ -976,18 +952,19 @@ centerHit.addEventListener('click',ev=>{ev.stopPropagation();goHome();});
 
 const nodeEls={}, edgeEls=[], wedgeEls={}, l0Labels={};
 
-/* Punkte der Umlaufbahnen in Fassung 4: rund, mit weitem Abstand. Der Abstand wird je Bahn so gewaehlt, dass er im
+/* Punkte der Umlaufbahnen: rund, mit weitem Abstand. Der Abstand wird je Bahn so gewaehlt, dass er im
    Umfang genau aufgeht; sonst entsteht dort, wo der Kreis beginnt und endet, eine ungleiche Luecke. */
 const punkte=r=>{const u=2*Math.PI*r, n=Math.max(8,Math.round(u/16));return `0 ${(u/n).toFixed(4)}`;};
-/* Astbild: Kernring als ruhige Flaeche. A1 zeigt je Ast und Ring ein flaches Bogenband, A3 gemeinsame Umlaufbahnen. */
-const scheibe=el(gDet,'circle',{cx:0,cy:0,r:GRENZE,fill:RING});
-/* Fassung 4 (kompakt): Die Bahnen des innersten Core-Skill-Rings und des innersten Spezialisierungsrings sind auch in
+/* Astbild: Die Core Skills liegen auf einer ruhigen hellen Scheibe, ihr Rand liegt genau in der Mitte des Guertels.
+   Alle Ringe sind gemeinsame, gepunktete Umlaufbahnen. */
+const scheibe=el(gDet,'circle',{cx:0,cy:0,r:0,fill:RING});
+/* Die Bahnen des innersten Core-Skill-Rings und des innersten Spezialisierungsrings sind auch in
    der Totalen zu sehen. Dort liegen die Kurse eines Rings nicht ganz auf einem Kreis, weil jeder Ast entlang seiner
    Hauptrichtung verschoben ist; die Bahn laeuft deshalb durch den mittleren Abstand ihrer Kurse (Abweichung hoechstens
    vier Einheiten). Im Astbild liegt sie genau auf dem Ring. */
 const gBahn=el(world,'g',{}), bahnEls=[];
-world.insertBefore(gBahn,gRing);
-if(STIL.kompakt){
+world.insertBefore(gBahn,gOv);
+{
   const ring=lv=>Math.min(...NODES.filter(n=>n.lv===lv).map(n=>Math.round(n.r)));
   for(const r0 of [ring('core'),ring('spec')])
     bahnEls.push({r0,nodes:NODES.filter(n=>Math.round(n.r)===r0),
@@ -1003,23 +980,9 @@ function bahnLage(k){
     b.c.setAttribute('stroke-width',bahnStrich(k));
   }
 }
-if(ANORDNUNG==='a3'){
-  for(const r of new Set(NODES.map(n=>Math.round(n.r))))
-    if(!bahnEls.some(b=>b.r0===r))el(gDet,'circle',STIL.punktbahnen?{cx:0,cy:0,r,fill:'none',stroke:LINE2,'stroke-width':2.2,'stroke-dasharray':punkte(r),'stroke-linecap':'round'}
-                                     :{cx:0,cy:0,r,fill:'none',stroke:LINE2,'stroke-width':1.2,opacity:.8});
-}else for(const b of BRANCHES){
-  const radii=[...new Set(NODES.filter(n=>n.br===b.id).map(n=>Math.round(n.r)))];
-  for(const r of radii){
-    const a0=P(b.angle-27,r),a1=P(b.angle+27,r);
-    el(gDet,'path',{d:`M ${a0[0]} ${a0[1]} A ${r} ${r} 0 0 1 ${a1[0]} ${a1[1]}`,fill:'none',stroke:LINE,'stroke-width':14,'stroke-linecap':'round',opacity:.35});
-  }
-}
-/* Grenze zwischen Core Skills und Spezialisierungen als weiss leuchtender Kreis, in der Totalen wie im Astbild durchgaengig.
-   Sein Radius liegt jederzeit mittig zwischen dem aeussersten Core Skill und der innersten Spezialisierung, so trennt er beide
-   Zonen auch waehrend der Fahrt in einen Ast. Das Leuchten entsteht aus breiten, schwachen Strichen unter der Linie;
-   ein Weichzeichner waere beim Zoomen zu teuer. */
-const grenzEls=STIL.guertel?[]:[[16,.05],[8,.1],[3.5,.28],[1.4,.95]].map(([w,o])=>el(gRing,'circle',{cx:0,cy:0,fill:'none',stroke:INK,'stroke-width':w,opacity:o}));
-/* Fassung 4: Asteroidenguertel als Grenze zwischen Core Skills und Spezialisierungen, ein schmales Band unregelmaessiger
+for(const r of new Set(NODES.map(n=>Math.round(n.r))))
+  if(!bahnEls.some(b=>b.r0===r))el(gDet,'circle',{cx:0,cy:0,r,fill:'none',stroke:LINE2,'stroke-width':2.2,'stroke-dasharray':punkte(r),'stroke-linecap':'round'});
+/* Asteroidenguertel als Grenze zwischen Core Skills und Spezialisierungen, ein schmales Band unregelmaessiger
    Brocken und einzelner Staubkoernchen. Als Vektorzeichnung bleibt er in jeder Zoomstufe scharf. Die Brocken sind nach
    Helligkeit auf wenige Pfade verteilt, das haelt die Zeichnung beim Drehen leicht. Er liegt ueber den Verbindungslinien
    und unter den Kursen, vorbeiziehende Brocken verdecken also die Linien. Er dreht sich langsam fuer sich und macht die
@@ -1027,7 +990,7 @@ const grenzEls=STIL.guertel?[]:[[16,.05],[8,.1],[3.5,.28],[1.4,.95]].map(([w,o])
 const GUERTEL_R=355, gBelt=el(world,'g',{class:'detail'});
 world.insertBefore(gBelt,gNode);
 let beltSpin=0;
-if(STIL.guertel){
+{
   const rnd=seedRnd(47), tone=[[],[],[],[]], staub=[];
   const gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
   const brocken=(cx,cy,g)=>{
@@ -1049,11 +1012,10 @@ if(STIL.guertel){
   [[DIM,.45],[DIM,.75],[INK,.45],[INK,.8]].forEach(([c,o],i)=>{const d=tone[i].join('');el(gBelt,'path',{d,fill:BG});el(gBelt,'path',{d,fill:c,opacity:o});});
 }
 function beltLage(){
-  if(!STIL.guertel)return;
   const s_=grenzRadius(morph)/GUERTEL_R;
   gBelt.setAttribute('transform',`rotate(${(beltSpin-rot).toFixed(3)}) scale(${s_.toFixed(4)})`);
 }
-if(STIL.guertel&&!REDUCED){
+if(!REDUCED){
   /* eine volle Umdrehung in vier Minuten */
   const t0=performance.now();
   const lauf=now=>{beltSpin=((now-t0)/1000)*1.5%360;beltLage();requestAnimationFrame(lauf);};
@@ -1065,17 +1027,11 @@ function grenzRadius(k){
   return (innen+aussen)/2;
 }
 
-/* Totale Ü1: je Mentor ein Stamm aus der Mitte in sein Sigill, dahinter teilt er sich in die beiden Aeste der Figur. */
-const pt=(a,r)=>{const [x,y]=P(a,r);return{x,y,a,r};};
-function curve(p,a,b,col,w,op){
-  const k=(b.r-a.r)*.55,c1=P(a.a,a.r+k),c2=P(b.a,b.r-k);
-  return el(p,'path',{d:`M ${a.x} ${a.y} C ${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b.x} ${b.y}`,fill:'none',stroke:col,'stroke-width':w,opacity:op,'stroke-linecap':'round'});
-}
-const rootEls=[];
-/* Fassung 4: Die drei Sigille sitzen auf einer eigenen inneren Umlaufbahn. In der Totalen liegt sie bei 78 (bis Fassung 3
-   bei 112), im Ast- und Kursbild rueckt sie nach innen auf 60, damit die Sigille vor dem ersten Ring der Core Skills bleiben. Sie drehen mit dem
+/* Totale Ü1: Je Mentor sitzt ein Sigill zwischen seinen beiden Aesten, von dort fuehren die Wurzellinien in die Aeste. */
+/* Die drei Sigille sitzen auf einer eigenen inneren Umlaufbahn. In der Totalen liegt sie bei 78, im Ast- und Kursbild
+   rueckt sie nach innen auf 60, damit die Sigille vor dem ersten Ring der Core Skills bleiben. Sie drehen mit dem
    Baum, bleiben dabei aber aufrecht. */
-const SIG_R0=STIL.kompakt?78:112, SIG_R1=60, SIG_S0=STIL.kompakt?.28:.4, SIG_S1=.18, gSig=el(world,'g',{}), sigEls=[];
+const SIG_R0=78, SIG_R1=60, SIG_S0=.28, SIG_S1=.18, gSig=el(world,'g',{}), sigEls=[];
 world.insertBefore(gSig,gEdge);
 /* Wurzellinien: vom Sigill zu einem Wurzelpunkt je Ast und von dort zu den Einstiegskursen. So bleibt auch im Ast- und
    Kursbild sichtbar, welche Kurse zu welchem Ast gehoeren, selbst wenn zwei Aeste dieselbe Mentorfarbe tragen. Der
@@ -1094,46 +1050,25 @@ function wurzelLage(){
     }
   }
 }
-const sigBahn=STIL.sigilbahn?el(gSig,'circle',{cx:0,cy:0,r:SIG_R0,fill:'none',stroke:LINE2,'stroke-width':2.2,'stroke-linecap':'round'}):null;
+const sigBahn=el(gSig,'circle',{cx:0,cy:0,r:SIG_R0,fill:'none',stroke:LINE2,'stroke-width':2.2,'stroke-linecap':'round'});
 function sigLage(){
-  if(!STIL.sigilbahn)return;
   const r=SIG_R0+(SIG_R1-SIG_R0)*morph, sc=SIG_S0+(SIG_S1-SIG_S0)*morph;
   sigBahn.setAttribute('r',r.toFixed(2));sigBahn.setAttribute('stroke-dasharray',punkte(r));
-  if(STIL.kompakt)sigBahn.setAttribute('stroke-width',bahnStrich(morph));
+  sigBahn.setAttribute('stroke-width',bahnStrich(morph));
   sigBahn.setAttribute('transform',rot?`rotate(${(-rot).toFixed(3)})`:'');
   for(const {g,am} of sigEls){const [x,y]=P(am,r);g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(-rot).toFixed(3)}) scale(${sc.toFixed(4)})`);}
 }
 for(const m of ['aether','dorian','nova']){
   const bs=BRANCHES.filter(b=>b.mentor===m), am=(bs[0].angle+bs[1].angle)/2, col=PAL[m].c1;
-  const S=pt(am,112), s0=P(am,40);
-  if(!STIL.sigilbahn)el(gOv,'path',{d:`M ${s0[0]} ${s0[1]} L ${S.x} ${S.y}`,stroke:col,'stroke-width':6,opacity:.7,'stroke-linecap':'round'});
-  if(STIL.sigilbahn)for(const b of bs){
+  for(const b of bs){
     const stamm=el(gWurzel,'path',{fill:'none',stroke:col,'stroke-linecap':'round'});
     const zweige=NODES.filter(x=>x.br===b.id&&!x.req.length).map(n=>({n,e:el(gWurzel,'path',{fill:'none',stroke:col,'stroke-linejoin':'round','stroke-linecap':'round'})}));
     wurzelEls.push({b,am,stamm,zweige});
   }
-  else for(const b of bs){
-    /* Gerade vom Sigill zur Wurzel des Astes, von dort wie alle Linien: erst 45 Grad zur Seite, dann parallel zur
-       Hauptrichtung bis zum Einstieg. */
-    const root=pt(b.angle,ROOT_R), d=achse(b.id), n_=[-d[1],d[0]];
-    el(gOv,'path',{d:`M ${S.x} ${S.y} L ${root.x} ${root.y}`,stroke:col,'stroke-width':4,opacity:.7,'stroke-linecap':'round'});
-    for(const n of NODES.filter(x=>x.br===b.id&&!x.req.length)){
-      const [x,y]=at(n.x,n.y,0,b.id), v=x*n_[0]+y*n_[1], u=ROOT_R+Math.abs(v);
-      const q=[u*d[0]+v*n_[0],u*d[1]+v*n_[1]];
-      const e=el(gOv,'path',{d:`M ${root.x} ${root.y} L ${q[0]} ${q[1]} L ${x} ${y}`,fill:'none',stroke:col,'stroke-linejoin':'round','stroke-linecap':'round'});
-      rootEls.push({e,id:n.id});
-    }
-  }
-  if(STIL.sigilbahn){
-    const g=el(gSig,'g',{});
-    el(g,'circle',{cx:0,cy:0,r:104,fill:BG});
-    drawSigil(el(g,'g',{}),MENTORS[m].hand,PAL[m].c1,PAL[m].c2,1);
-    sigEls.push({g,am});
-  }else{
-    const sg=el(gOv,'g',{transform:`translate(${S.x} ${S.y})`});
-    el(sg,'circle',{cx:0,cy:0,r:104*.4,fill:BG});
-    drawSigil(el(sg,'g',{}),MENTORS[m].hand,PAL[m].c1,PAL[m].c2,.4);
-  }
+  const g=el(gSig,'g',{});
+  el(g,'circle',{cx:0,cy:0,r:104,fill:BG});
+  drawSigil(el(g,'g',{}),MENTORS[m].hand,PAL[m].c1,PAL[m].c2,1);
+  sigEls.push({g,am});
 }
 /* Astnamen und Fortschritt in der Totalen */
 for(const b of BRANCHES){
@@ -1190,9 +1125,8 @@ function applyMorph(k){
   for(const n of NODES)nodeEls[n.id].xy=at(n.x,n.y,k,n.br);
   platziere();
   for(const x of edgeEls)x.e.setAttribute('d','M '+x.pts.map(q=>at(q[0],q[1],k,x.br).map(v=>v.toFixed(2)).join(' ')).join(' L '));
-  {const r=grenzRadius(k).toFixed(2);grenzEls.forEach(c=>c.setAttribute('r',r));beltLage();
-   /* mit Guertel liegt der Rand der hellen Scheibe genau in dessen Mitte */
-   if(STIL.guertel)scheibe.setAttribute('r',r);}
+  /* der Rand der hellen Scheibe liegt genau in der Mitte des Guertels */
+  scheibe.setAttribute('r',grenzRadius(k).toFixed(2));beltLage();
   bahnLage(k);
   gOv.style.opacity=String(Math.max(0,1-k*1.6));
   gDet.style.opacity=String(k);
@@ -1210,8 +1144,8 @@ function platziere(){
 function applyRot(r){
   rot=r;
   world.setAttribute('transform',r?`rotate(${r.toFixed(3)})`:'');
-  /* Fassung 4: Die Umlaufbahnen bleiben stehen, die Kurse wandern auf ihnen */
-  if(STIL.punktbahnen)for(const g of [gDet,gBahn])g.setAttribute('transform',r?`rotate(${(-r).toFixed(3)})`:'');
+  /* Die Umlaufbahnen bleiben stehen, die Kurse wandern auf ihnen */
+  for(const g of [gDet,gBahn])g.setAttribute('transform',r?`rotate(${(-r).toFixed(3)})`:'');
   platziere();
   beltLage();
   erdeLage();
@@ -1231,7 +1165,6 @@ function refreshEdges(){
     else if(view.level===0){e.setAttribute('stroke',b.c1);e.setAttribute('stroke-width',lit?2.4:1.3);e.setAttribute('opacity',lit?.95:.42);}
     else{e.setAttribute('stroke',b.c1);e.setAttribute('stroke-width',1);e.setAttribute('opacity',lit?.5:.22);}
   }
-  for(const r of rootEls){const l=done.has(r.id);r.e.setAttribute('stroke-width',l?3:1.3);r.e.setAttribute('opacity',l?.95:.42);}
   /* Wurzellinien: in der Totalen kraeftig, im Astbild wie die Linien des Astes, bei fremden Aesten zart */
   for(const w of wurzelEls){
     const det=view.level>0&&w.b.id===view.branch, col=w.b.c1, st=(e,c,sw,o)=>{e.setAttribute('stroke',c);e.setAttribute('stroke-width',sw);e.setAttribute('opacity',o);};
@@ -1293,7 +1226,7 @@ function clearFan(){if(fanAnim)cancelAnimationFrame(fanAnim);fanAnim=null;gFan.i
 /* ------------------------- Zoom ------------------------- */
 let vb={...BASE_VB}, anim=null, INSTANT=false;
 function setVB(v){vb=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);}
-/* Faehrt den Ausschnitt nach t und zieht dabei den Baum zwischen Totale und Astbild mit (k1). In Fassung 3 dreht er
+/* Faehrt den Ausschnitt nach t und zieht dabei den Baum zwischen Totale und Astbild mit (k1). Dabei dreht er
    sich gleichzeitig auf den Winkel r1, quadratisch beschleunigt und abgebremst. */
 function zoomTo(t,ms,k1,r1){
   if(k1===undefined)k1=morph;
@@ -1316,34 +1249,34 @@ function zoomTo(t,ms,k1,r1){
 function fitVB(cx,cy,size){
   const sw=scene.clientWidth||900, sh=scene.clientHeight||700;
   const card=$('card');
-  /* Die Detailkarte liegt links, die Astleiste unten. Beide Flaechen werden freigehalten,
-     damit die Mitte des Bildausschnitts in der verbleibenden Flaeche landet. */
+  /* Die Detailkarte liegt links. Ihre Flaeche wird freigehalten, damit die Mitte des Bildausschnitts in der
+     verbleibenden Flaeche landet; unten bleibt ein schmaler Rand. */
   const cover=(card.classList.contains('on')&&innerWidth>820)
     ? Math.min(card.getBoundingClientRect().width+26, sw*0.55) : 0;
-  const railH=STIL.ohneleiste?16:innerWidth>820?76:64;
-  const free=Math.min(Math.max(140,sw-cover), Math.max(140,sh-railH)), m=Math.min(sw,sh);
+  const randU=16;
+  const free=Math.min(Math.max(140,sw-cover), Math.max(140,sh-randU)), m=Math.min(sw,sh);
   const vw=Math.max(size, m*size/free), scale=m/vw;
-  return {x:cx-cover/(2*scale)-vw/2, y:cy+railH/(2*scale)-vw/2, w:vw, h:vw};
+  return {x:cx-cover/(2*scale)-vw/2, y:cy+randU/(2*scale)-vw/2, w:vw, h:vw};
 }
 /* Ausschnitte rechnen mit der Lage nach der Drehung r, damit die Kamera dort landet, wo der Ast ankommt */
-/* Fassung 4: In der Astansicht steht die Mitte des Baums immer an derselben Stelle des Bildschirms, rechts neben der
+/* In der Astansicht steht die Mitte des Baums immer an derselben Stelle des Bildschirms, rechts neben der
    Karte und auf halber Hoehe. Nur der Zoom passt sich an, damit der ganze Ast rechts davon Platz hat. */
-function branchVBfest(b,r){
+function branchVB(b,r){
   const sw=scene.clientWidth||900, sh=scene.clientHeight||700, m=Math.min(sw,sh);
   const breit=innerWidth>820, card=$('card');
   const cover=breit?Math.min((card.getBoundingClientRect().width||360)+26,sw*.55):0;
-  const railH=STIL.ohneleiste?16:breit?76:64, Y0=breit||STIL.ohneleiste?(sh-railH)/2:railH+(sh-railH)/2, rand=22;
+  const randU=16, Y0=(sh-randU)/2, rand=22;
   const umfang=(x,rr)=>{const ps=NODES.filter(n=>n.br===x.id).map(n=>dreh(n.x,n.y,rr||0));
     return {xmax:Math.max(...ps.map(p=>p[0]))+rand, ymin:Math.min(...ps.map(p=>p[1]))-rand, ymax:Math.max(...ps.map(p=>p[1]))+rand};};
-  const zoom=(u,X)=>Math.min((sw-24-X)/u.xmax,(Y0-16)/Math.max(1,-u.ymin),((breit?sh-railH:sh)-16-Y0)/Math.max(1,u.ymax),3);
+  const zoom=(u,X)=>Math.min((sw-24-X)/u.xmax,(Y0-16)/Math.max(1,-u.ymin),((breit?sh-randU:sh)-16-Y0)/Math.max(1,u.ymax),3);
   let X0=cover+(breit?70:40);
-  /* Fassung 5 (breitbild): Auf breiten Bildschirmen begrenzt die Hoehe den Zoom, der Baum wird gross und die Mitte
-     rutschte bisher unter die Karte, waehrend rechts Platz blieb. Jetzt haelt die Mitte so viel Abstand zur Karte, wie die
+  /* Auf breiten Bildschirmen begrenzt die Hoehe den Zoom und der Baum wird gross. Damit die Erde nicht unter die Karte
+     rutscht und rechts kein Platz verschenkt wird, haelt die Mitte so viel Abstand zur Karte, wie die
      Erde bei der groessten Zoomstufe aller Aeste braucht, und was rechts danach frei bleibt, wird zur Haelfte nach links
      gegeben: Der Baum steht mittig in der freien Flaeche. Beides wird aus allen sechs Aesten zugleich bestimmt, damit die
      Mitte beim Durchwechseln stehen bleibt. */
-  if(STIL.breitbild&&breit){
-    const E=(STIL.erde?ERDE_R:34)+4, alle=BRANCHES.map(x=>umfang(x,DREHEN?ZIELRICHTUNG-x.angle:0)), X_=X0;
+  if(breit){
+    const E=ERDE_R+4, alle=BRANCHES.map(x=>umfang(x,ZIELRICHTUNG-x.angle)), X_=X0;
     for(let i=0;i<4;i++)X0=Math.max(X_,cover+E*Math.max(...alle.map(u=>zoom(u,X0))));
     const frei=Math.min(...alle.map(u=>sw-24-X0-zoom(u,X0)*u.xmax));
     if(frei>0)X0+=frei/2;
@@ -1351,13 +1284,6 @@ function branchVBfest(b,r){
   const k=zoom(umfang(b,r),X0);
   const w=m/k;
   return {x:-(X0-(sw-m)/2)/k, y:-(Y0-(sh-m)/2)/k, w, h:w};
-}
-function branchVB(b,r){
-  if(STIL.mittefest)return branchVBfest(b,r);
-  const ps=NODES.filter(n=>n.br===b.id).map(n=>dreh(n.x,n.y,r||0));
-  const x0=Math.min(...ps.map(p=>p[0]))-20,x1=Math.max(...ps.map(p=>p[0]))+20,
-        y0=Math.min(...ps.map(p=>p[1]))-20,y1=Math.max(...ps.map(p=>p[1]))+20;
-  return fitVB((x0+x1)/2,(y0+y1)/2,Math.max(x1-x0,y1-y0)*1.06+60);
 }
 const nodeVB=(n,r)=>{const [x,y]=dreh(n.x,n.y,r||0);return fitVB(x,y,fanSize(n));};
 
@@ -1376,8 +1302,6 @@ function applyLevelClasses(){
     x.g.setAttribute('tabindex',det?'0':'-1');
   }
   refreshEdges();
-  document.querySelectorAll('.rail button[data-br]').forEach(x=>
-    x.classList.toggle('on',x.dataset.br===view.branch&&view.level>0));
 }
 function crumbs(){
   const c=$('crumbs');c.innerHTML='';
@@ -1458,6 +1382,7 @@ function onNodeHover(id,ev){
   const n=byId[id];
   if(view.level===0||n.br!==view.branch){showBranchTip(BR[n.br],ev);return;}
   const st=stateOf(id);
+  tip.style.setProperty('--tip-acc',BR[n.br].c1);
   $('tTitle').textContent=n.t[lang];
   $('tMeta').innerHTML=lvChip(n)+stChip(st);
   $('tLine').textContent=topicsOf(n);
@@ -1468,6 +1393,7 @@ function onNodeHover(id,ev){
 }
 function showBranchTip(b,ev){
   const m=MENTORS[b.mentor];
+  tip.style.setProperty('--tip-acc',b.c1);
   $('tTitle').textContent=b.name+' · '+b.sub[lang];
   $('tMeta').innerHTML=chip(m.name+' · '+m.value[lang],'acc')+chip(b.done()+' / '+b.total+' '+T('ui.nodesWord'));
   $('tLine').textContent=b.desc[lang];
@@ -1539,7 +1465,7 @@ function showNodeCard(n){
   const b=BR[n.br],st=stateOf(n.id),meta=metaOf(n),pe=PERSONS[NP[n.id]];
   $('cKicker').textContent=b.name+' · '+MENTORS[b.mentor].name;
   $('cTitle').textContent=n.t[lang];
-  $('cMeta').innerHTML=lvChip(n)+stChip(st);
+  $('cMeta').innerHTML=chip(T('ui.'+n.lv),'acc')+stChip(st);
   show('cDesc',false);
   if(pe)factRow(T('ui.teacher'),pe.n+', '+pe.r[lang]);
   factRow(T('ui.dur'),meta.dur);
@@ -1559,6 +1485,8 @@ function showNodeCard(n){
       const o=byId[x];
       const btn=document.createElement('button');
       btn.textContent=o.t[lang]+' · '+BR[o.br].name;
+      /* Verwandte Kurse liegen oft in fremden Aesten und tragen deshalb die Farbe ihrer eigenen Figur. */
+      btn.style.setProperty('--acc',BR[o.br].c1);
       btn.addEventListener('click',()=>openNode(x));
       $('cXref').appendChild(btn);
     });
@@ -1602,24 +1530,7 @@ function finish(id){
   },REDUCED?0:260);
 }
 
-/* ------------------------- Leiste, Sprache, Start ------------------------- */
-(function rail(){
-  const r=$('rail');
-  /* Fassung 4 kommt ohne die Leiste mit Sigillen unter dem Baum aus */
-  if(STIL.ohneleiste){r.style.display='none';return;}
-  const home=document.createElement('button');
-  home.className='home';home.textContent='◉';home.title=T('ui.tree');
-  home.addEventListener('click',goHome);r.appendChild(home);
-  for(const b of BRANCHES){
-    const btn=document.createElement('button');
-    btn.dataset.br=b.id;btn.title=b.name;
-    const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-120 -120 240 240');
-    btn.appendChild(s);r.appendChild(btn);
-    drawSigil(s,MENTORS[b.mentor].hand,b.c1,b.c2,1,false,false);
-    btn.addEventListener('click',()=>openBranch(b.id));
-  }
-})();
-
+/* ------------------------- Sprache, Start ------------------------- */
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(x=>{x.textContent=T(x.dataset.i);});
@@ -1665,7 +1576,7 @@ applyMorph(0);refreshAll();applyLevelClasses();crumbs();
 function toUser(clientX,clientY){
   const r=scene.getBoundingClientRect(), sw=r.width, sh=r.height;
   const k=Math.min(sw,sh)/vb.w;
-  /* In Fassung 3 ist der Baum gedreht; zurueckdrehen, damit Ast und Kurs unter dem Zeiger stimmen */
+  /* Der Baum ist gedreht; zurueckdrehen, damit Ast und Kurs unter dem Zeiger stimmen */
   return dreh(vb.x+(clientX-r.left-(sw-vb.w*k)/2)/k,
               vb.y+(clientY-r.top -(sh-vb.h*k)/2)/k,-rot);
 }
