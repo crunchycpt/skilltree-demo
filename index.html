@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--st-accent-a);outlin
 .world .m-name{font-size:clamp(2rem,5.4vw,3.6rem);font-weight:700;letter-spacing:-.01em;margin-top:.35rem}
 .world .m-value{font-size:var(--st-size-h2);letter-spacing:.26em;text-transform:uppercase;margin-top:.4rem}
 .world .m-paths{color:var(--st-ink-dim);margin-top:var(--st-s2)}
-.world .m-text{color:var(--st-ink-dim);max-width:50ch;margin-top:var(--st-s2)}
+.world .m-text{color:var(--st-ink-dim);max-width:50ch;margin-top:var(--st-s2);white-space:pre-line}
 .world .m-row{display:flex;align-items:flex-start;gap:clamp(1rem,3vw,2.6rem)}
 /* Halbes Sigill: der viewBox zeigt nur die linke Haelfte, die Schnittkante liegt am Text. */
 /* Der Ausschnitt reicht ueber die Mitte hinaus, damit der Kern und die senkrechten Arme
@@ -362,7 +362,7 @@ body.app-open{overflow:hidden}
           <div class="m-name reveal">Aether</div>
           <div class="m-value reveal" data-i="aether.value">Bewusstheit</div>
           <div class="m-paths reveal">World View · Self Growth</div>
-          <p class="m-text reveal" data-i="aether.text">Aether fordert deine gewohnten Denkmuster heraus, eröffnet ungewohnte Perspektiven und lädt dich ein, scheinbar Selbstverständliches neu zu betrachten. Es regt zum Hinterfragen an und offenbart, dass es oft mehr als eine Wahrheit gibt.</p>
+          <p class="m-text reveal" data-i="aether.text">Aether fordert deine gewohnten Denkmuster heraus, eröffnet ungewohnte Perspektiven und lädt dich ein, scheinbar Selbstverständliches neu zu betrachten.<br>Es regt zum Hinterfragen an und offenbart, dass es oft mehr als eine Wahrheit gibt.</p>
         </div>
       </div>
     </div>
@@ -441,7 +441,7 @@ de:{
   'dorian.kicker':'Die Skyline','dorian.value':'Verantwortung',
   'dorian.text':'Dorian vermittelt dir, wie du überzeugend kommunizierst, souverän auftrittst und dein Leben organisierst. Er zeigt dir, wie du Prioritäten setzt, vorausschauend planst und deine Ziele konsequent verfolgst.',
   'aether.kicker':'Der Sternenhimmel','aether.value':'Bewusstheit',
-  'aether.text':'Aether fordert deine gewohnten Denkmuster heraus, eröffnet ungewohnte Perspektiven und lädt dich ein, scheinbar Selbstverständliches neu zu betrachten. Es regt zum Hinterfragen an und offenbart, dass es oft mehr als eine Wahrheit gibt.',
+  'aether.text':'Aether fordert deine gewohnten Denkmuster heraus, eröffnet ungewohnte Perspektiven und lädt dich ein, scheinbar Selbstverständliches neu zu betrachten.\nEs regt zum Hinterfragen an und offenbart, dass es oft mehr als eine Wahrheit gibt.',
   'enter.head':'Ready to level up?',
   'enter.cta':'START',
 'legal.imp':'Impressum','legal.priv':'Datenschutz',
@@ -466,7 +466,7 @@ en:{
   'dorian.kicker':'The Skyline','dorian.value':'Responsibility',
   'dorian.text':'Dorian teaches you to communicate persuasively, present yourself with confidence and organise your life. He shows you how to set priorities, plan ahead and pursue your goals with consistency.',
   'aether.kicker':'The Night Sky','aether.value':'Awareness',
-  'aether.text':'Aether challenges your habitual ways of thinking, opens up unfamiliar perspectives and invites you to take a fresh look at what seems self-evident. Aether encourages you to question things and reveals that there is often more than one truth.',
+  'aether.text':'Aether challenges your habitual ways of thinking, opens up unfamiliar perspectives and invites you to take a fresh look at what seems self-evident.\nAether encourages you to question things and reveals that there is often more than one truth.',
   'enter.head':'Ready to level up?',
   'enter.cta':'START',
 'legal.imp':'Legal notice','legal.priv':'Privacy',
